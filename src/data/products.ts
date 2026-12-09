@@ -1,14 +1,17 @@
 /**
  * PRODUCT CATALOGUE — the items FROZZY sells (from the client's ITEM LIST).
  *
- * Edit the ROWS table below to add, remove or change a product:
- *   [name, pack size, brand, category, photo]
- * Leave pack size or brand as "" when there isn't one.
- * Prices are not published yet; to show one, add it in PRICES below by product id.
+ * Each PRODUCT is one card. Its `variants` are the options a customer picks
+ * in the product panel: brand, flavour/type and pack size. Use v(brand, type, size)
+ * for each variant ("" when not applicable). An optional 4th argument sets a
+ * different photo for that variant (e.g. a mango photo for the mango flavour).
+ *
+ * Prices are not published yet; add them in PRICES below by variant key
+ * (brand + product + option + size, e.g. "veeba-veeba-mayonnaise-magic-mayo-1-kg": "₹250").
  *
  * Photos are free stock images from Unsplash (https://unsplash.com/license),
- * one per product type (the `photo` key). They are listed in
- * scripts/optimize-images.mjs → photoSources. Run `npm run images` after changes.
+ * one per product type (the photo keys). They are listed in
+ * scripts/optimize-images.mjs → productSources. Run `npm run images` after changes.
  */
 
 export type CategoryId = "snacks" | "chicken" | "dairy" | "drinks" | "sauces" | "pantry" | "spices";
@@ -18,15 +21,26 @@ export interface Category {
   label: string;
 }
 
+export interface Variant {
+  brand?: string;
+  /** flavour, cut or type, e.g. "Mango", "6 mm", "Salted" */
+  type?: string;
+  size?: string;
+  /** photo key overriding the product photo for this option */
+  photo?: string;
+  price?: string;
+  key: string;
+}
+
 export interface Product {
   id: string;
   name: string;
-  brand?: string;
   category: CategoryId;
   description: string;
-  size?: string;
-  price?: string;
   photo: string;
+  /** what the "type" option is called: Flavour, Cut, Type… */
+  typeLabel: string;
+  variants: Variant[];
 }
 
 export const CATEGORIES: Category[] = [
@@ -113,265 +127,247 @@ const DESCRIPTIONS: Record<string, string> = {
   chai: "Tea premix for quick, consistent chai.",
 };
 
-type Row = [name: string, size: string, brand: string, category: CategoryId, photo: string];
+type V = Omit<Variant, "key" | "price">;
+const v = (brand: string, type: string, size: string, photo?: string): V => ({
+  brand: brand || undefined,
+  type: type || undefined,
+  size: size || undefined,
+  photo,
+});
+const flavours = (brand: string, size: string, list: (string | [string, string])[]) =>
+  list.map((x) => (Array.isArray(x) ? v(brand, x[0], size, x[1]) : v(brand, x, size)));
 
-const ROWS: Row[] = [
-  // Leveza
-  ["Chick Pop", "1 kg", "Leveza", "snacks", "popcorn"],
-  ["Burger Patty", "1 kg", "Leveza", "snacks", "patty"],
-  ["Nuggets", "1 kg", "Leveza", "snacks", "nuggets"],
-  // Big Bell
-  ["Chilli Flakes", "1 kg", "Big Bell", "spices", "flakes"],
-  ["Oregano", "1 kg", "Big Bell", "spices", "herbs"],
-  // Schreiber
-  ["White Cheese Slice", "51 slices", "Schreiber", "dairy", "cheeseslice"],
-  ["Yellow Cheese Slice", "51 slices", "Schreiber", "dairy", "cheeseslice"],
-  // Président / Amul
-  ["Cheddar Cheese", "765 g", "Président", "dairy", "cheddar"],
-  ["Salted Butter", "500 g", "Président", "dairy", "butter"],
-  ["Unsalted Butter", "500 g", "Président", "dairy", "butter"],
-  ["Unsalted Butter", "200 g", "Président", "dairy", "butter"],
-  ["Unsalted Butter", "100 g", "Amul", "dairy", "butter"],
-  // Fries
-  ["French Fries 6 mm", "2.5 kg", "Ohh! Potato", "snacks", "fries"],
-  ["French Fries 9 mm", "2.5 kg", "Ohh! Potato", "snacks", "fries"],
-  ["French Fries 6 mm", "2.5 kg", "Just Crave", "snacks", "fries"],
-  ["French Fries 9 mm", "2.5 kg", "Just Crave", "snacks", "fries"],
-  ["Potato Smiles", "1.5 kg", "McCain", "snacks", "smiles"],
-  ["Classic Momo", "25 pcs", "Momosmith", "snacks", "momos"],
-  // Mozzarella
-  ["Mozzarella Cheese", "1 kg", "Paras", "dairy", "mozzarella"],
-  ["Mozzarella Cheese", "2 kg", "Schreiber", "dairy", "mozzarella"],
-  ["Diced Mozzarella Cheese", "2 kg", "Go", "dairy", "diced"],
-  // Samosa sheets
-  ["Samosa Sheet", "50 sheets", "Jusak", "snacks", "samosa"],
-  ["Samosa Sheet", "50 sheets", "Energetic", "snacks", "samosa"],
-  // Juz Crush fruit crush
-  ["Chikku Crush", "1.5 kg", "Juz Crush", "drinks", "pulp"],
-  ["Mango Crush", "1.5 kg", "Juz Crush", "drinks", "mango"],
-  ["Avocado Crush", "1.5 kg", "Juz Crush", "drinks", "pulp"],
-  ["Custard Apple Crush", "1.5 kg", "Juz Crush", "drinks", "pulp"],
-  ["Strawberry Crush", "1.5 kg", "Juz Crush", "drinks", "strawberry"],
-  ["Tender Coconut Crush", "1.5 kg", "Juz Crush", "drinks", "pulp"],
-  // Pyramid / Delecta / Golden Crown
-  ["Veg Burger Patty", "1 kg", "Pyramid", "snacks", "vegpatty"],
-  ["Veg Finger", "1 kg", "Pyramid", "snacks", "vegfinger"],
-  ["Cream Cheese", "1 kg", "Delecta", "dairy", "creamcheese"],
-  ["Gherkins Whole", "670 g", "Golden Crown", "pantry", "pickles"],
-  ["Ginger Garlic Paste", "1 kg", "Golden Crown", "pantry", "gingergarlic"],
-  ["Hakka Noodles", "1 kg", "Golden Crown", "pantry", "noodles"],
-  // Mala's
-  ["Blackcurrant Crush", "750 ml", "Mala's", "drinks", "syrup"],
-  ["Blueberry Crush", "750 ml", "Mala's", "drinks", "syrup"],
-  ["Butterscotch Crush", "750 ml", "Mala's", "drinks", "coffee"],
-  ["Green Apple Crush", "750 ml", "Mala's", "drinks", "syrup"],
-  ["Green Apple Crush", "5 L", "Mala's", "drinks", "syrup"],
-  ["Guava Crush", "750 ml", "Mala's", "drinks", "pulp"],
-  ["Kiwi Crush", "750 ml", "Mala's", "drinks", "syrup"],
-  ["Litchi Crush", "750 ml", "Mala's", "drinks", "syrup"],
-  ["Mango Crush", "750 ml", "Mala's", "drinks", "mango"],
-  ["Mango Crush", "5 L", "Mala's", "drinks", "mango"],
-  ["Orange Crush", "750 ml", "Mala's", "drinks", "pulp"],
-  ["Pineapple Crush", "750 ml", "Mala's", "drinks", "pulp"],
-  ["Pineapple Crush", "5 L", "Mala's", "drinks", "pulp"],
-  ["Rose Syrup", "750 ml", "Mala's", "drinks", "strawberry"],
-  ["Strawberry Crush", "750 ml", "Mala's", "drinks", "strawberry"],
-  ["Watermelon Crush", "750 ml", "Mala's", "drinks", "strawberry"],
-  // DaVinci
-  ["Blue Ocean Syrup", "750 ml", "DaVinci", "drinks", "bluesyrup"],
-  ["Blueberry Syrup", "750 ml", "DaVinci", "drinks", "syrup"],
-  ["Caramel Syrup", "750 ml", "DaVinci", "drinks", "coffee"],
-  ["Green Apple Syrup", "750 ml", "DaVinci", "drinks", "syrup"],
-  ["Hazelnut Syrup", "750 ml", "DaVinci", "drinks", "coffee"],
-  ["Lavender Syrup", "750 ml", "DaVinci", "drinks", "syrup"],
-  ["Lemon Tea Syrup", "750 ml", "DaVinci", "drinks", "mojito"],
-  ["Peach Garden Syrup", "750 ml", "DaVinci", "drinks", "syrup"],
-  ["Frappé Powder", "1.5 kg", "DaVinci", "drinks", "frappe"],
-  // Monin
-  ["Blue Curaçao Syrup", "1 L", "Monin", "drinks", "bluesyrup"],
-  ["Caramel Syrup", "1 L", "Monin", "drinks", "coffee"],
-  ["Elderflower Syrup", "1 L", "Monin", "drinks", "syrup"],
-  ["Green Apple Syrup", "1 L", "Monin", "drinks", "syrup"],
-  ["Grenadine Syrup", "1 L", "Monin", "drinks", "strawberry"],
-  ["Hazelnut Syrup", "1 L", "Monin", "drinks", "coffee"],
-  ["Mojito Mint Syrup", "1 L", "Monin", "drinks", "mojito"],
-  ["Strawberry Syrup", "1 L", "Monin", "drinks", "strawberry"],
-  ["Vanilla Syrup", "1 L", "Monin", "drinks", "coffee"],
-  ["Vanilla Frappé Powder", "1 L", "Monin", "drinks", "frappe"],
-  ["Watermelon Syrup", "1 L", "Monin", "drinks", "strawberry"],
-  // Manama
-  ["Blue Curaçao Syrup", "750 ml", "Manama", "drinks", "bluesyrup"],
-  ["Mint Syrup", "750 ml", "Manama", "drinks", "mojito"],
-  ["Mojito Lime & Mint Syrup", "750 ml", "Manama", "drinks", "mojito"],
-  // Maraca
-  ["Grape Crush", "750 ml", "Maraca", "drinks", "syrup"],
-  ["Mango Crush", "750 ml", "Maraca", "drinks", "mango"],
-  ["Passion Fruit", "1 L", "Maraca", "drinks", "pulp"],
-  ["Passion Fruit", "500 ml", "Maraca", "drinks", "pulp"],
-  ["Passion Fruit", "6 kg", "Maraca", "drinks", "pulp"],
-  ["Pineapple Crush", "750 ml", "Maraca", "drinks", "pulp"],
-  ["Strawberry Crush", "750 ml", "Maraca", "drinks", "strawberry"],
-  // Veeba
-  ["Barisco Green Apple Syrup", "755 ml", "Veeba", "drinks", "syrup"],
-  ["Barisco Mojito Mint Syrup", "755 ml", "Veeba", "drinks", "mojito"],
-  ["Barisco Blue Curaçao Syrup", "755 ml", "Veeba", "drinks", "bluesyrup"],
-  ["Barisco Watermelon Syrup", "755 ml", "Veeba", "drinks", "strawberry"],
-  ["BBQ Sauce", "1 kg", "Veeba", "sauces", "bbq"],
-  ["Cheese & Jalapeño Dip", "1 kg", "Veeba", "sauces", "cheesedip"],
-  ["Cheesy Spread", "1 kg", "Veeba", "sauces", "cheesedip"],
-  ["Chilli Flakes Sachet", "8 g", "Veeba", "spices", "flakes"],
-  ["Chipotle Sauce", "1 kg", "Veeba", "sauces", "bbq"],
-  ["Eggless Mayo Tasty Pixel", "1 kg", "Veeba", "sauces", "mayo"],
-  ["Eggless Mayo Chef's Choice", "1 kg", "Veeba", "sauces", "mayo"],
-  ["Eggless Premium Mayo", "1 kg", "Veeba", "sauces", "mayo"],
-  ["Honey Mustard", "1 kg", "Veeba", "sauces", "mustard"],
-  ["Magic Mayo", "1 kg", "Veeba", "sauces", "mayo"],
-  ["Pasta & Pizza Sauce", "1 kg", "Veeba", "sauces", "pizzasauce"],
-  ["Schezwan Dip & Stir Fry", "1 kg", "Veeba", "sauces", "schezwan"],
-  ["Spicy Momo Chutney", "1 kg", "Veeba", "sauces", "chillisauce"],
-  ["Thai Style Sweet Chilli", "1 kg", "Veeba", "sauces", "chillisauce"],
-  ["Thousand Island Dressing", "1 kg", "Veeba", "sauces", "mayo"],
-  ["Tomato Ketchup Sachet", "8 g", "Veeba", "sauces", "ketchup"],
-  ["Tomato Ketchup Tasty Pixel", "1.2 kg", "Veeba", "sauces", "ketchup"],
-  ["White Cheese Dressing", "1 kg", "Veeba", "sauces", "mayo"],
-  // Zippy
-  ["Breaded Strips", "1 kg", "Zippy", "snacks", "strips"],
-  ["Breaded Lollipop", "1 kg", "Zippy", "snacks", "lollipop"],
-  ["Cheese Ball", "1 kg", "Zippy", "snacks", "cheeseball"],
-  ["Chicken Hot Dog", "1 kg", "Zippy", "snacks", "hotdog"],
-  ["Chicken Momos", "", "Zippy", "snacks", "momos"],
-  ["Chicken Poppers", "1 kg", "Zippy", "snacks", "popcorn"],
-  ["Nuggets", "1 kg", "Zippy", "snacks", "nuggets"],
-  ["Veg Momo", "", "Zippy", "snacks", "momos"],
-  // Meatza
-  ["Chicken Bites", "500 g", "Meatza", "snacks", "popcorn"],
-  ["Chicken Breast Boneless", "2 kg", "Meatza", "chicken", "breast"],
-  ["Cheese Ball", "1 kg", "Meatza", "snacks", "cheeseball"],
-  ["Chicken Burger Patty", "1 kg", "Meatza", "snacks", "patty"],
-  ["Chicken Nuggets", "1 kg", "Meatza", "snacks", "nuggets"],
-  ["Chicken Value Sausage", "1 kg", "Meatza", "snacks", "sausage"],
-  ["Grilled Chicken Burger Patty", "1 kg", "Meatza", "snacks", "patty"],
-  ["Seekh Kebab", "1 kg", "Meatza", "snacks", "kebab"],
-  ["Zing BBL Strips", "1 kg", "Meatza", "snacks", "strips"],
-  ["Zing Chicken Bites", "1 kg", "Meatza", "snacks", "popcorn"],
-  // CP
-  ["Breaded Chicken Lollipop", "1 kg", "CP", "snacks", "lollipop"],
-  ["Burger Patty Coated", "1 kg", "CP", "snacks", "patty"],
-  ["Chicken Spring Roll", "1 kg", "CP", "snacks", "springroll"],
-  ["Crispy Chicken Tender", "1 kg", "CP", "snacks", "strips"],
-  ["Chicken Value Burger Patty", "1 kg", "CP", "snacks", "patty"],
-  ["Premium Veg Spring Roll", "1 kg", "CP", "snacks", "springroll"],
-  ["Chicken Nuggets", "1 kg", "CP", "snacks", "nuggets"],
-  // Foodrite
-  ["Chipotle Mayo", "1 kg", "Foodrite", "sauces", "mayo"],
-  ["Ginger Garlic Paste", "1 kg", "Foodrite", "pantry", "gingergarlic"],
-  ["Green Chilli Sauce Sachet", "8 g", "Foodrite", "sauces", "chillisauce"],
-  ["Green Chilli Sauce", "5 kg", "Foodrite", "sauces", "chillisauce"],
-  ["Pizza & Pasta Sauce", "1 kg", "Foodrite", "sauces", "pizzasauce"],
-  ["Red Chilli Sauce", "5 kg", "Foodrite", "sauces", "chillisauce"],
-  ["Salad Mayo", "1 kg", "Foodrite", "sauces", "mayo"],
-  ["Tomato Ketchup Sachet", "8 g", "Foodrite", "sauces", "ketchup"],
-  ["Tomato Sauce", "1 kg", "Foodrite", "sauces", "ketchup"],
-  ["Tomato Sauce", "5 kg", "Foodrite", "sauces", "ketchup"],
-  ["Veg Mayonnaise", "1 kg", "Foodrite", "sauces", "mayo"],
-  // Habit
-  ["Black Olives Pitted", "430 g", "Habit", "pantry", "olives"],
-  ["Black Olives Sliced", "430 g", "Habit", "pantry", "olives"],
-  ["Black Olives Sliced", "3 kg", "Habit", "pantry", "olives"],
-  ["Breadcrumbs", "1 kg", "Habit", "pantry", "breadcrumbs"],
-  ["Chilli Flakes", "1 kg", "Habit", "spices", "flakes"],
-  ["Gherkins Whole", "680 g", "Habit", "pantry", "pickles"],
-  ["Green Olives Sliced", "430 g", "Habit", "pantry", "greenolives"],
-  ["Jalapeño Sliced", "2.9 kg", "Habit", "pantry", "jalapeno"],
-  ["Jalapeño Sliced", "680 g", "Habit", "pantry", "jalapeno"],
-  ["Mustard Kasundi Sauce", "1 kg", "Habit", "sauces", "mustard"],
-  ["Green Olives Pitted", "430 g", "Habit", "pantry", "greenolives"],
-  ["Macaroni Pasta", "500 g", "Habit", "pantry", "macaroni"],
-  ["Penne Pasta", "500 g", "Habit", "pantry", "pasta"],
-  ["Spaghetti Pasta", "500 g", "Habit", "pantry", "spaghetti"],
-  ["Tomato Ketchup", "950 g", "Habit", "sauces", "ketchup"],
-  ["Tomato Purée", "825 g", "Habit", "pantry", "tomato"],
-  // Sano
-  ["Olive Pomace Oil", "1 L", "Sano", "pantry", "oil"],
-  // VKL
-  ["Aromatic Mix", "500 g", "VKL", "spices", "spices"],
-  ["Cajun Spice Mix", "400 g", "VKL", "spices", "spices"],
-  ["Extra Hot & Spicy Marinade", "1 kg", "VKL", "spices", "marinade"],
-  ["Irani Chaya Premix", "1 kg", "VKL", "drinks", "chai"],
-  ["Mild Breading", "1 kg", "VKL", "spices", "breadcrumbs"],
-  ["Piri Piri Marinade", "1 kg", "VKL", "spices", "marinade"],
-  ["Piri Piri Sprinkler", "250 g", "VKL", "spices", "flakes"],
-  ["Tandoori Tikka Base", "500 g", "VKL", "spices", "marinade"],
-  // Naturesmith
-  ["Basil", "125 g", "Naturesmith", "spices", "herbs"],
-  ["Choice Zaatar Powder", "1 kg", "Naturesmith", "spices", "herbs"],
-  ["Arabian 7 Spice Powder", "400 g", "Naturesmith", "spices", "spices"],
-  ["Chilli Flakes Sachet", "", "Naturesmith", "spices", "flakes"],
-  ["Dry Rosemary", "", "Naturesmith", "spices", "herbs"],
-  ["Garlic Powder", "400 g", "Naturesmith", "spices", "spices"],
-  ["Onion Powder", "400 g", "Naturesmith", "spices", "spices"],
-  ["Oregano Sachet", "", "Naturesmith", "spices", "herbs"],
-  ["Paprika Powder", "400 g", "Naturesmith", "spices", "spices"],
-  ["Shawarma Spice", "500 g", "Naturesmith", "spices", "spices"],
-  ["Sweet Paprika", "400 g", "Naturesmith", "spices", "spices"],
-  ["Thyme", "1 kg", "Naturesmith", "spices", "herbs"],
-  ["Chilli Flakes", "1 kg", "Naturesmith", "spices", "flakes"],
-  // Paras
-  ["Cooking Butter", "500 g", "Paras", "dairy", "butter"],
-  ["Frozen Paneer", "1 kg", "Paras", "dairy", "paneer"],
-  ["Frozen Green Peas", "1 kg", "Paras", "snacks", "peas"],
-  ["Mozzarella Cheese", "2 kg", "Paras", "dairy", "mozzarella"],
-  // Others
-  ["Tortilla Wrap 8.5 inch", "", "Fresh To Go", "pantry", "tortilla"],
-  ["Tortilla Wrap 10 inch", "", "Fresh To Go", "pantry", "tortilla"],
-  ["Sweet Chilli Sauce", "980 g", "Meaoranom", "sauces", "chillisauce"],
-  ["Sriracha Chilli Sauce", "570 g", "Panich", "sauces", "chillisauce"],
-  ["Hot Pepper Paste", "500 g", "First Choice", "pantry", "pepperpaste"],
-  ["Sliced Black Olives", "3 kg", "First Choice", "pantry", "olives"],
-  ["Tahini", "1 kg", "First Choice", "pantry", "tahini"],
-  ["Milk Compound", "500 g", "Micks", "pantry", "chocolate"],
-  ["Nutalia Hazelnut Paste", "1 kg", "Micks", "pantry", "hazelnut"],
-  ["Pistachio Paste", "1 kg", "Micks", "pantry", "pistachio"],
-  ["Pistachio Spread", "1 kg", "Liso", "pantry", "pistachio"],
-  ["Cornflakes", "1 kg", "Bakers", "pantry", "cornflakes"],
-  // Frozen chicken
-  ["Frozen Whole Chicken", "1.1 kg", "", "chicken", "wholechicken"],
-  ["Frozen Whole Chicken", "1.2 kg", "", "chicken", "wholechicken"],
-  ["Frozen Breast Boneless", "2 kg", "", "chicken", "breast"],
-  ["Frozen Shawarma Chicken", "2 kg", "", "chicken", "shawarma"],
-  ["Frozen Chicken Wings", "2 kg", "", "chicken", "wings"],
-  ["Frozen Chicken Lollipop", "2 kg", "", "chicken", "lollipop"],
-  ["9 Cut Frozen Chicken", "", "", "chicken", "chickencut"],
+interface Def {
+  name: string;
+  category: CategoryId;
+  photo: string;
+  typeLabel?: string;
+  variants: V[];
+}
+
+const DEFS: Def[] = [
+  // ── Frozen snacks ─────────────────────────────────────────────
+  { name: "French Fries", category: "snacks", photo: "fries", typeLabel: "Cut", variants: [
+    v("Ohh! Potato", "6 mm", "2.5 kg"), v("Ohh! Potato", "9 mm", "2.5 kg"),
+    v("Just Crave", "6 mm", "2.5 kg"), v("Just Crave", "9 mm", "2.5 kg"),
+  ] },
+  { name: "Potato Smiles", category: "snacks", photo: "smiles", variants: [v("McCain", "", "1.5 kg")] },
+  { name: "Chicken Nuggets", category: "snacks", photo: "nuggets", variants: [
+    v("Leveza", "", "1 kg"), v("Zippy", "", "1 kg"), v("Meatza", "", "1 kg"), v("CP", "", "1 kg"),
+  ] },
+  { name: "Chicken Pops & Bites", category: "snacks", photo: "popcorn", variants: [
+    v("Leveza", "Chick Pop", "1 kg"), v("Zippy", "Chicken Poppers", "1 kg"),
+    v("Meatza", "Chicken Bites", "500 g"), v("Meatza", "Zing Chicken Bites", "1 kg"),
+  ] },
+  { name: "Chicken Strips & Tenders", category: "snacks", photo: "strips", variants: [
+    v("Zippy", "Breaded Strips", "1 kg"), v("Meatza", "Zing BBL Strips", "1 kg"), v("CP", "Crispy Chicken Tender", "1 kg"),
+  ] },
+  { name: "Breaded Chicken Lollipop", category: "snacks", photo: "lollipop", variants: [v("Zippy", "", "1 kg"), v("CP", "", "1 kg")] },
+  { name: "Chicken Burger Patty", category: "snacks", photo: "patty", variants: [
+    v("Leveza", "Burger Patty", "1 kg"), v("Meatza", "Chicken Burger Patty", "1 kg"),
+    v("Meatza", "Grilled Chicken Burger Patty", "1 kg"), v("CP", "Burger Patty Coated", "1 kg"),
+    v("CP", "Chicken Value Burger Patty", "1 kg"),
+  ] },
+  { name: "Veg Burger Patty", category: "snacks", photo: "vegpatty", variants: [v("Pyramid", "", "1 kg")] },
+  { name: "Veg Finger", category: "snacks", photo: "vegfinger", variants: [v("Pyramid", "", "1 kg")] },
+  { name: "Momos", category: "snacks", photo: "momos", variants: [
+    v("Momosmith", "Classic Momo", "25 pcs"), v("Zippy", "Chicken Momos", ""), v("Zippy", "Veg Momo", ""),
+  ] },
+  { name: "Spring Rolls", category: "snacks", photo: "springroll", variants: [
+    v("CP", "Chicken Spring Roll", "1 kg"), v("CP", "Premium Veg Spring Roll", "1 kg"),
+  ] },
+  { name: "Cheese Ball", category: "snacks", photo: "cheeseball", variants: [v("Zippy", "", "1 kg"), v("Meatza", "", "1 kg")] },
+  { name: "Chicken Hot Dog", category: "snacks", photo: "hotdog", variants: [v("Zippy", "", "1 kg")] },
+  { name: "Chicken Value Sausage", category: "snacks", photo: "sausage", variants: [v("Meatza", "", "1 kg")] },
+  { name: "Seekh Kebab", category: "snacks", photo: "kebab", variants: [v("Meatza", "", "1 kg")] },
+  { name: "Samosa Sheet", category: "snacks", photo: "samosa", variants: [v("Jusak", "", "50 sheets"), v("Energetic", "", "50 sheets")] },
+  { name: "Frozen Green Peas", category: "snacks", photo: "peas", variants: [v("Paras", "", "1 kg")] },
+
+  // ── Frozen chicken ────────────────────────────────────────────
+  { name: "Frozen Whole Chicken", category: "chicken", photo: "wholechicken", variants: [v("", "", "1.1 kg"), v("", "", "1.2 kg")] },
+  { name: "Chicken Breast Boneless", category: "chicken", photo: "breast", variants: [v("Meatza", "", "2 kg"), v("Standard", "", "2 kg")] },
+  { name: "Frozen Shawarma Chicken", category: "chicken", photo: "shawarma", variants: [v("", "", "2 kg")] },
+  { name: "Frozen Chicken Wings", category: "chicken", photo: "wings", variants: [v("", "", "2 kg")] },
+  { name: "Frozen Chicken Lollipop", category: "chicken", photo: "lollipop", variants: [v("", "", "2 kg")] },
+  { name: "9 Cut Frozen Chicken", category: "chicken", photo: "chickencut", variants: [v("", "", "")] },
+
+  // ── Dairy & cheese ────────────────────────────────────────────
+  { name: "Cheese Slices", category: "dairy", photo: "cheeseslice", variants: [
+    v("Schreiber", "White", "51 slices"), v("Schreiber", "Yellow", "51 slices"),
+  ] },
+  { name: "Cheddar Cheese", category: "dairy", photo: "cheddar", variants: [v("Président", "", "765 g")] },
+  { name: "Mozzarella Cheese", category: "dairy", photo: "mozzarella", variants: [
+    v("Paras", "Regular", "1 kg"), v("Paras", "Regular", "2 kg"), v("Schreiber", "Regular", "2 kg"),
+    v("Go", "Diced", "2 kg", "diced"),
+  ] },
+  { name: "Butter", category: "dairy", photo: "butter", variants: [
+    v("Président", "Salted", "500 g"), v("Président", "Unsalted", "500 g"), v("Président", "Unsalted", "200 g"),
+    v("Amul", "Unsalted", "100 g"), v("Paras", "Cooking Butter", "500 g"),
+  ] },
+  { name: "Cream Cheese", category: "dairy", photo: "creamcheese", variants: [v("Delecta", "", "1 kg")] },
+  { name: "Frozen Paneer", category: "dairy", photo: "paneer", variants: [v("Paras", "", "1 kg")] },
+
+  // ── Syrups & crushes ──────────────────────────────────────────
+  { name: "Fruit Crush", category: "drinks", photo: "pulp", typeLabel: "Flavour", variants: flavours("Juz Crush", "1.5 kg", [
+    "Chikku", ["Mango", "mango"], "Avocado", "Custard Apple", ["Strawberry", "strawberry"], "Tender Coconut",
+  ]) },
+  { name: "Crush & Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: [
+    ...flavours("Mala's", "750 ml", ["Blackcurrant", "Blueberry", ["Butterscotch", "coffee"], "Green Apple"]),
+    v("Mala's", "Green Apple", "5 L"),
+    ...flavours("Mala's", "750 ml", [["Guava", "pulp"], "Kiwi", "Litchi", ["Mango", "mango"]]),
+    v("Mala's", "Mango", "5 L", "mango"),
+    ...flavours("Mala's", "750 ml", [["Orange", "pulp"], ["Pineapple", "pulp"]]),
+    v("Mala's", "Pineapple", "5 L", "pulp"),
+    ...flavours("Mala's", "750 ml", [["Rose Syrup", "strawberry"], ["Strawberry", "strawberry"], ["Watermelon", "strawberry"]]),
+  ] },
+  { name: "DaVinci Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("DaVinci", "750 ml", [
+    ["Blue Ocean", "bluesyrup"], "Blueberry", ["Caramel", "coffee"], "Green Apple", ["Hazelnut", "coffee"], "Lavender",
+    ["Lemon Tea", "mojito"], "Peach Garden",
+  ]) },
+  { name: "Monin Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("Monin", "1 L", [
+    ["Blue Curaçao", "bluesyrup"], ["Caramel", "coffee"], "Elderflower", "Green Apple", ["Grenadine", "strawberry"],
+    ["Hazelnut", "coffee"], ["Mojito Mint", "mojito"], ["Strawberry", "strawberry"], ["Vanilla", "coffee"],
+    ["Watermelon", "strawberry"],
+  ]) },
+  { name: "Barisco Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("Veeba", "755 ml", [
+    "Green Apple", ["Mojito Mint", "mojito"], ["Blue Curaçao", "bluesyrup"], ["Watermelon", "strawberry"],
+  ]) },
+  { name: "Manama Syrup", category: "drinks", photo: "mojito", typeLabel: "Flavour", variants: flavours("Manama", "750 ml", [
+    ["Blue Curaçao", "bluesyrup"], "Mint", "Mojito Lime & Mint",
+  ]) },
+  { name: "Maraca Crush", category: "drinks", photo: "pulp", typeLabel: "Flavour", variants: [
+    v("Maraca", "Grape", "750 ml", "syrup"), v("Maraca", "Mango", "750 ml", "mango"),
+    v("Maraca", "Passion Fruit", "500 ml"), v("Maraca", "Passion Fruit", "1 L"), v("Maraca", "Passion Fruit", "6 kg"),
+    v("Maraca", "Pineapple", "750 ml"), v("Maraca", "Strawberry", "750 ml", "strawberry"),
+  ] },
+  { name: "Frappé Powder", category: "drinks", photo: "frappe", typeLabel: "Flavour", variants: [
+    v("DaVinci", "Classic", "1.5 kg"), v("Monin", "Vanilla", "1 L"),
+  ] },
+  { name: "Irani Chaya Premix", category: "drinks", photo: "chai", variants: [v("VKL", "", "1 kg")] },
+
+  // ── Sauces & mayo ─────────────────────────────────────────────
+  { name: "Veeba Mayonnaise", category: "sauces", photo: "mayo", variants: [
+    v("Veeba", "Eggless Mayo Tasty Pixel", "1 kg"), v("Veeba", "Eggless Mayo Chef's Choice", "1 kg"),
+    v("Veeba", "Eggless Premium Mayo", "1 kg"), v("Veeba", "Magic Mayo", "1 kg"),
+  ] },
+  { name: "Foodrite Mayonnaise", category: "sauces", photo: "mayo", variants: [
+    v("Foodrite", "Salad Mayo", "1 kg"), v("Foodrite", "Veg Mayonnaise", "1 kg"), v("Foodrite", "Chipotle Mayo", "1 kg"),
+  ] },
+  { name: "Dressings", category: "sauces", photo: "mayo", variants: [
+    v("Veeba", "Thousand Island", "1 kg"), v("Veeba", "White Cheese Dressing", "1 kg"),
+  ] },
+  { name: "Cheese Dips & Spreads", category: "sauces", photo: "cheesedip", variants: [
+    v("Veeba", "Cheese & Jalapeño", "1 kg"), v("Veeba", "Cheesy Spread", "1 kg"),
+  ] },
+  { name: "Tomato Ketchup & Sauce", category: "sauces", photo: "ketchup", variants: [
+    v("Veeba", "Ketchup Sachet", "8 g"), v("Veeba", "Ketchup Tasty Pixel", "1.2 kg"),
+    v("Foodrite", "Ketchup Sachet", "8 g"), v("Foodrite", "Tomato Sauce", "1 kg"), v("Foodrite", "Tomato Sauce", "5 kg"),
+    v("Habit", "Tomato Ketchup", "950 g"),
+  ] },
+  { name: "Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [
+    v("Foodrite", "Green Chilli Sachet", "8 g"), v("Foodrite", "Green Chilli", "5 kg"), v("Foodrite", "Red Chilli", "5 kg"),
+  ] },
+  { name: "Sweet Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [
+    v("Veeba", "Thai Style", "1 kg"), v("Meaoranom", "Sweet Chilli", "980 g"),
+  ] },
+  { name: "Sriracha Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [v("Panich", "", "570 g")] },
+  { name: "Pizza & Pasta Sauce", category: "sauces", photo: "pizzasauce", variants: [v("Veeba", "", "1 kg"), v("Foodrite", "", "1 kg")] },
+  { name: "BBQ Sauce", category: "sauces", photo: "bbq", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Chipotle Sauce", category: "sauces", photo: "bbq", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Schezwan Dip & Stir Fry", category: "sauces", photo: "schezwan", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Spicy Momo Chutney", category: "sauces", photo: "chillisauce", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Mustard Sauce", category: "sauces", photo: "mustard", variants: [
+    v("Veeba", "Honey Mustard", "1 kg"), v("Habit", "Mustard Kasundi", "1 kg"),
+  ] },
+
+  // ── Pantry & spreads ──────────────────────────────────────────
+  { name: "Black Olives", category: "pantry", photo: "olives", variants: [
+    v("Habit", "Pitted", "430 g"), v("Habit", "Sliced", "430 g"), v("Habit", "Sliced", "3 kg"), v("First Choice", "Sliced", "3 kg"),
+  ] },
+  { name: "Green Olives", category: "pantry", photo: "greenolives", variants: [v("Habit", "Sliced", "430 g"), v("Habit", "Pitted", "430 g")] },
+  { name: "Jalapeño Sliced", category: "pantry", photo: "jalapeno", variants: [v("Habit", "", "680 g"), v("Habit", "", "2.9 kg")] },
+  { name: "Gherkins Whole", category: "pantry", photo: "pickles", variants: [v("Golden Crown", "", "670 g"), v("Habit", "", "680 g")] },
+  { name: "Pasta", category: "pantry", photo: "pasta", variants: [
+    v("Habit", "Penne", "500 g"), v("Habit", "Spaghetti", "500 g", "spaghetti"), v("Habit", "Macaroni", "500 g", "macaroni"),
+  ] },
+  { name: "Hakka Noodles", category: "pantry", photo: "noodles", variants: [v("Golden Crown", "", "1 kg")] },
+  { name: "Breadcrumbs", category: "pantry", photo: "breadcrumbs", variants: [v("Habit", "", "1 kg")] },
+  { name: "Olive Pomace Oil", category: "pantry", photo: "oil", variants: [v("Sano", "", "1 L")] },
+  { name: "Tomato Purée", category: "pantry", photo: "tomato", variants: [v("Habit", "", "825 g")] },
+  { name: "Ginger Garlic Paste", category: "pantry", photo: "gingergarlic", variants: [v("Golden Crown", "", "1 kg"), v("Foodrite", "", "1 kg")] },
+  { name: "Tortilla Wrap", category: "pantry", photo: "tortilla", variants: [v("Fresh To Go", "", "8.5 inch"), v("Fresh To Go", "", "10 inch")] },
+  { name: "Tahini", category: "pantry", photo: "tahini", variants: [v("First Choice", "", "1 kg")] },
+  { name: "Hot Pepper Paste", category: "pantry", photo: "pepperpaste", variants: [v("First Choice", "", "500 g")] },
+  { name: "Nutalia Hazelnut Paste", category: "pantry", photo: "hazelnut", variants: [v("Micks", "", "1 kg")] },
+  { name: "Pistachio Paste & Spread", category: "pantry", photo: "pistachio", variants: [
+    v("Micks", "Pistachio Paste", "1 kg"), v("Liso", "Pistachio Spread", "1 kg"),
+  ] },
+  { name: "Milk Compound", category: "pantry", photo: "chocolate", variants: [v("Micks", "", "500 g")] },
+  { name: "Cornflakes", category: "pantry", photo: "cornflakes", variants: [v("Bakers", "", "1 kg")] },
+
+  // ── Spices & seasoning ────────────────────────────────────────
+  { name: "Chilli Flakes", category: "spices", photo: "flakes", variants: [
+    v("Big Bell", "", "1 kg"), v("Habit", "", "1 kg"), v("Naturesmith", "", "1 kg"),
+    v("Veeba", "", "8 g sachet"), v("Naturesmith", "", "Sachet"),
+  ] },
+  { name: "Oregano", category: "spices", photo: "herbs", variants: [v("Big Bell", "", "1 kg"), v("Naturesmith", "", "Sachet")] },
+  { name: "Dried Herbs", category: "spices", photo: "herbs", variants: [
+    v("Naturesmith", "Basil", "125 g"), v("Naturesmith", "Dry Rosemary", ""), v("Naturesmith", "Thyme", "1 kg"),
+    v("Naturesmith", "Choice Zaatar Powder", "1 kg"),
+  ] },
+  { name: "Spice Powders", category: "spices", photo: "spices", variants: [
+    v("Naturesmith", "Arabian 7 Spice", "400 g"), v("Naturesmith", "Garlic Powder", "400 g"),
+    v("Naturesmith", "Onion Powder", "400 g"), v("Naturesmith", "Paprika Powder", "400 g"),
+    v("Naturesmith", "Sweet Paprika", "400 g"), v("Naturesmith", "Shawarma Spice", "500 g"),
+  ] },
+  { name: "Marinades", category: "spices", photo: "marinade", variants: [
+    v("VKL", "Extra Hot & Spicy Marinade", "1 kg"), v("VKL", "Piri Piri Marinade", "1 kg"), v("VKL", "Tandoori Tikka Base", "500 g"),
+  ] },
+  { name: "Spice Mixes & Breading", category: "spices", photo: "spices", variants: [
+    v("VKL", "Aromatic Mix", "500 g"), v("VKL", "Cajun Spice Mix", "400 g"), v("VKL", "Piri Piri Sprinkler", "250 g", "flakes"),
+    v("VKL", "Mild Breading", "1 kg", "breadcrumbs"),
+  ] },
 ];
 
-/** Add confirmed prices here by product id, e.g. "leveza-chick-pop-1-kg": "₹450". */
+/** Add confirmed prices here by option key, e.g. "veeba-veeba-mayonnaise-magic-mayo-1-kg": "₹250". */
 const PRICES: Record<string, string> = {};
 
 const slug = (s: string) =>
   s
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
 const seen = new Set<string>();
-export const PRODUCTS: Product[] = ROWS.map(([name, size, brand, category, photo]) => {
-  let id = slug([brand, name, size].filter(Boolean).join(" "));
+const unique = (base: string) => {
+  let id = base;
   while (seen.has(id)) id += "-x";
   seen.add(id);
-  return {
-    id,
-    name,
-    brand: brand || undefined,
-    size: size || undefined,
-    category,
-    photo,
-    description: DESCRIPTIONS[photo] ?? "",
-    price: PRICES[id],
-  };
-});
+  return id;
+};
+
+export const PRODUCTS: Product[] = DEFS.map((d) => ({
+  id: unique(slug(d.name)),
+  name: d.name,
+  category: d.category,
+  photo: d.photo,
+  description: DESCRIPTIONS[d.photo] ?? "",
+  typeLabel: d.typeLabel ?? "Type",
+  variants: d.variants.map((x) => {
+    const key = unique(slug([x.brand, d.name, x.type, x.size].filter(Boolean).join(" ")));
+    return { ...x, key, price: PRICES[key] };
+  }),
+}));
+
+/** Total number of individual items (all options of all products). */
+export const ITEM_COUNT = PRODUCTS.reduce((n, p) => n + p.variants.length, 0);
+
+/** Distinct values of one option across a product's variants, in list order. */
+export const optionValues = (p: Product, axis: "brand" | "type" | "size") =>
+  [...new Set(p.variants.map((x) => x[axis]).filter((x): x is string => Boolean(x)))];
 
 const files = import.meta.glob("../assets/products/*.webp", { eager: true, import: "default" }) as Record<
   string,

@@ -34,17 +34,17 @@ npm run images     # re-optimise photos from raw/ into src/assets (WebP)
 |---|---|
 | WhatsApp number, Instagram, address | `src/config/site.ts` |
 | WhatsApp message wording | `src/utils/whatsapp.ts` |
-| Products, categories, pack sizes | the `ROWS` table in `src/data/products.ts` |
-| Prices | `PRICES` in `src/data/products.ts` (e.g. `"leveza-chick-pop-1-kg": "₹450"`) |
+| Products and their options (brand, flavour, size) | `DEFS` in `src/data/products.ts` |
+| Prices | `PRICES` in `src/data/products.ts`, by option key (e.g. `"veeba-veeba-mayonnaise-magic-mayo-1-kg": "₹250"`) |
 | Brand colours and fonts | `tailwind.config.js` |
 | Navbar sections | `NAV_ITEMS` in `src/config/site.ts` |
 | SEO title, description, social preview | `index.html` |
 
 ### Product photos
 
-The catalogue lists the 200 items from FROZZY's item list. Each card shows a free **Unsplash** stock photo ([licence](https://unsplash.com/license)) of that *type* of product (fries, mayo, syrup…), not the exact branded pack; the page says so under the grid. The photo for each type is set in `productSources` in `scripts/optimize-images.mjs` (originals in `raw/stock/`).
+The catalogue holds the 200 items from FROZZY's item list, grouped into 75 products: one card per product, and a panel where customers pick the brand, flavour/type and pack size before ordering on WhatsApp. Each card shows a free **Unsplash** stock photo ([licence](https://unsplash.com/license)) of that *type* of product (fries, mayo, syrup…), not the exact branded pack; the page says so under the grid. The photo for each type is set in `productSources` in `scripts/optimize-images.mjs` (originals in `raw/stock/`).
 
-To use a real pack photo for a product type, save it as `raw/products/<photo-key>.jpg` (e.g. `raw/products/mayo.jpg`; keys are the last column in `ROWS`), then run `npm run images` and `npm run build`.
+To use a real pack photo for a product type, save it as `raw/products/<photo-key>.jpg` (e.g. `raw/products/mayo.jpg`; keys are the `photo` values in `DEFS`), then run `npm run images` and `npm run build`.
 
 The Instagram gallery uses FROZZY's own posts (in `raw/ig/`). To add a newer post, save the image into `raw/ig/`, run `npm run images`, and import it in `src/components/Instagram.tsx`.
 
