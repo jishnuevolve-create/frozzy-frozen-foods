@@ -48,7 +48,7 @@ export const CATEGORIES: Category[] = [
   { id: "snacks", label: "Frozen Snacks" },
   { id: "chicken", label: "Frozen Chicken" },
   { id: "dairy", label: "Dairy & Cheese" },
-  { id: "drinks", label: "Syrups & Crushes" },
+  { id: "drinks", label: "Juices & Syrups" },
   { id: "sauces", label: "Sauces & Mayo" },
   { id: "pantry", label: "Pantry & Spreads" },
   { id: "spices", label: "Spices & Seasoning" },

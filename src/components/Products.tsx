@@ -266,11 +266,10 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
   );
 }
 
-const PAGE = 12;
 const norm = (s: string) =>
   s
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 const haystack = new Map(
   PRODUCTS.map((p) => [
@@ -283,21 +282,113 @@ const haystack = new Map(
   ]),
 );
 
+type CatId = Exclude<Category["id"], "all">;
+
+/** Photo and one-line blurb for each category tile. */
+const CATEGORY_INFO: Record<CatId, { photo: string; blurb: string }> = {
+  snacks: { photo: "fries", blurb: "Fries, nuggets, momos, patties, spring rolls and more." },
+  chicken: { photo: "shawarma", blurb: "Whole chicken, boneless breast, wings and shawarma cuts." },
+  dairy: { photo: "mozzarella", blurb: "Mozzarella, cheese slices, cheddar, butter and paneer." },
+  drinks: { photo: "mojito", blurb: "Fruit crushes, mocktail and café syrups, frappé and chai." },
+  sauces: { photo: "mayo", blurb: "Mayo, ketchup, chilli, BBQ, pizza sauce and dips." },
+  pantry: { photo: "olives", blurb: "Olives, jalapeños, pasta, noodles, oil and spreads." },
+  spices: { photo: "spices", blurb: "Chilli flakes, herbs, spice powders and marinades." },
+};
+
+const CATS = CATEGORIES.filter((c): c is Category & { id: CatId } => c.id !== "all");
+const inCategory = (id: CatId) => PRODUCTS.filter((p) => p.category === id);
+const optionCount = (list: Product[]) => list.reduce((n, p) => n + p.variants.length, 0);
+
+function CategoryTile({ id, label, onOpen }: { id: CatId; label: string; onOpen: () => void }) {
+  const info = CATEGORY_INFO[id];
+  const list = inCategory(id);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-[1.75rem] text-left shadow-card ring-1 ring-forest/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:aspect-[4/5]"
+    >
+      <div className="absolute inset-0 transition duration-700 ease-out group-hover:scale-[1.06]">
+        <Photo photo={info.photo} alt="" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 92vw" />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-t from-emerald-ink/95 via-emerald-ink/45 to-transparent" />
+      <div className="relative p-5 sm:p-6">
+        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-gold">
+          {plural(list.length, "product")} · {optionCount(list)} options
+        </p>
+        <h3 className="mt-1.5 text-[1.65rem] leading-tight text-cream">{label}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-cream/80">{info.blurb}</p>
+        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cream">
+          View products
+          <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </div>
+    </button>
+  );
+}
+
+function ProductGrid({ list, onOpen }: { list: Product[]; onOpen: (p: Product) => void }) {
+  const reduce = useReducedMotion();
+  return (
+    <ul className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+      {list.map((p, i) => (
+        <motion.li
+          key={p.id}
+          initial={reduce ? false : { opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: Math.min(i, 8) * 0.04, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ProductCard product={p} onOpen={() => onOpen(p)} />
+        </motion.li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Products() {
-  const [active, setActive] = useState<Category["id"]>("all");
+  const [active, setActive] = useState<CatId | null>(null);
   const [query, setQuery] = useState("");
-  const [shown, setShown] = useState(PAGE);
   const [open, setOpen] = useState<Product | null>(null);
   const close = useCallback(() => setOpen(null), []);
-  const reduce = useReducedMotion();
-  const list = useMemo(() => {
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const results = useMemo(() => {
     const words = norm(query).split(/\s+/).filter(Boolean);
-    return PRODUCTS.filter(
-      (p) => (active === "all" || p.category === active) && words.every((w) => haystack.get(p.id)!.includes(w)),
-    );
-  }, [active, query]);
-  useEffect(() => setShown(PAGE), [active, query]);
-  const visible = list.slice(0, shown);
+    if (!words.length) return null;
+    return PRODUCTS.filter((p) => words.every((w) => haystack.get(p.id)!.includes(w)));
+  }, [query]);
+
+  const scrollTop = () => {
+    const el = topRef.current;
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 96;
+    if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: "smooth" });
+  };
+
+  // Phone back button returns from a category to the category list.
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => setActive((e.state?.frozzyCategory as CatId | undefined) ?? null);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const openCategory = (id: CatId) => {
+    setQuery("");
+    if (active === null) history.pushState({ frozzyCategory: id }, "", "#products");
+    else history.replaceState({ frozzyCategory: id }, "", "#products");
+    setActive(id);
+    requestAnimationFrame(scrollTop);
+  };
+
+  const showAll = () => {
+    if (history.state?.frozzyCategory) history.back();
+    else setActive(null);
+    requestAnimationFrame(scrollTop);
+  };
+
+  const current = CATS.find((c) => c.id === active);
 
   return (
     <section id="products" className="relative bg-mist pb-24 sm:pb-32">
@@ -308,89 +399,110 @@ export default function Products() {
             <p className="eyebrow">Our Collection</p>
             <h2 className="mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl">Explore Our Frozen Food Collection</h2>
             <p className="mt-4 text-[1.05rem] text-charcoal/70">
-              {PRODUCTS.length} products and {ITEM_COUNT} options across frozen snacks, chicken, dairy, syrups, sauces,
-              pantry and spices.
+              {PRODUCTS.length} products and {ITEM_COUNT} options in {CATS.length} categories. Pick a category to see
+              everything in it.
             </p>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-charcoal/60">
-            Tap a product to choose the brand, flavour and pack size, then tap{" "}
+            Choose a product, pick the brand, flavour and pack size, then tap{" "}
             <span className="font-semibold text-forest">Order Now</span>. WhatsApp opens with your message ready to send.
           </p>
         </Reveal>
 
-        <div className="mt-10 max-w-md">
+        <div ref={topRef} className="mt-10 flex max-w-md items-center gap-2">
           <label htmlFor="product-search" className="sr-only">
-            Search products
+            Search all products
           </label>
           <input
             id="product-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search products or brands, e.g. mayo, Monin, fries"
+            placeholder="Search all products, e.g. mayo, Monin, fries"
             className="block min-h-[48px] w-full rounded-full border border-forest/15 bg-cream px-5 text-[1rem] text-charcoal placeholder:text-charcoal/40 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15"
           />
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter products by category"
-          className="no-scrollbar -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
-        >
-          {CATEGORIES.map((c) => {
-            const count = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c.id).length;
-            const selected = active === c.id;
-            return (
-              <button
-                key={c.id}
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActive(c.id)}
-                className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors ${
-                  selected
-                    ? "border-forest bg-forest text-cream"
-                    : "border-forest/15 bg-cream text-emerald-ink hover:border-forest/40"
-                }`}
-              >
-                {c.label}
-                <span className={`text-xs ${selected ? "text-gold" : "text-charcoal/40"}`}>{count}</span>
+        {results ? (
+          <div>
+            <div className="mt-8 flex flex-wrap items-baseline justify-between gap-3">
+              <h3 className="text-[1.7rem] leading-tight">
+                {results.length ? `${plural(results.length, "result")} for “${query.trim()}”` : `No results for “${query.trim()}”`}
+              </h3>
+              <button type="button" onClick={() => setQuery("")} className="text-sm font-semibold text-forest underline-offset-4 hover:underline">
+                Clear search
               </button>
-            );
-          })}
-        </div>
+            </div>
+            {results.length ? (
+              <ProductGrid list={results} onOpen={setOpen} />
+            ) : (
+              <p className="mt-4 text-charcoal/65">Try another word, browse the categories, or ask us on WhatsApp.</p>
+            )}
+          </div>
+        ) : current ? (
+          <div>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <button type="button" onClick={showAll} className="btn-ghost !min-h-[42px] !px-4 text-sm">
+                  <span aria-hidden="true">←</span> All categories
+                </button>
+                <h3 className="mt-5 text-[2rem] leading-tight sm:text-[2.4rem]">{current.label}</h3>
+                <p className="mt-1 text-charcoal/65">
+                  {plural(inCategory(current.id).length, "product")} · {optionCount(inCategory(current.id))} options
+                </p>
+              </div>
+            </div>
 
-        <motion.ul layout={!reduce} className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((p, i) => (
-              <motion.li
-                key={p.id}
-                layout={!reduce}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: (i % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProductCard product={p} onOpen={() => setOpen(p)} />
-              </motion.li>
+            <div
+              role="tablist"
+              aria-label="Switch category"
+              className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
+            >
+              {CATS.map((c) => {
+                const selected = c.id === current.id;
+                return (
+                  <button
+                    key={c.id}
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => !selected && openCategory(c.id)}
+                    className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors ${
+                      selected
+                        ? "border-forest bg-forest text-cream"
+                        : "border-forest/15 bg-cream text-emerald-ink hover:border-forest/40"
+                    }`}
+                  >
+                    {c.label}
+                    <span className={`text-xs ${selected ? "text-gold" : "text-charcoal/40"}`}>{inCategory(c.id).length}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <ProductGrid key={current.id} list={inCategory(current.id)} onOpen={setOpen} />
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+            {CATS.map((c, i) => (
+              <Reveal key={c.id} delay={(i % 4) * 0.06} className="h-full">
+                <CategoryTile id={c.id} label={c.label} onOpen={() => openCategory(c.id)} />
+              </Reveal>
             ))}
-          </AnimatePresence>
-        </motion.ul>
-
-        {list.length === 0 && (
-          <p className="mt-10 text-center text-charcoal/65">
-            No products match “{query}”. Try another word, or ask us on WhatsApp.
-          </p>
-        )}
-
-        {list.length > shown && (
-          <div className="mt-10 flex flex-col items-center gap-2">
-            <button type="button" onClick={() => setShown((n) => n + PAGE * 2)} className="btn-ghost px-7">
-              Show more products
-            </button>
-            <p className="text-sm text-charcoal/55">
-              Showing {visible.length} of {list.length}
-            </p>
+            <Reveal delay={0.18} className="h-full">
+              <a
+                  href={createWhatsAppLink(MESSAGES.general)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex aspect-[4/3] h-full w-full flex-col justify-end rounded-[1.75rem] border-2 border-dashed border-forest/25 bg-cream p-6 transition hover:border-forest/60 sm:aspect-auto"
+                >
+                  <WhatsAppIcon className="h-8 w-8 text-forest" />
+                  <h3 className="mt-4 text-[1.5rem] leading-tight">Can’t find something?</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-charcoal/65">
+                    Ask us on WhatsApp for prices, stock and wholesale orders.
+                  </p>
+                  <span className="mt-4 text-sm font-semibold text-forest">Chat with us →</span>
+              </a>
+            </Reveal>
           </div>
         )}
 

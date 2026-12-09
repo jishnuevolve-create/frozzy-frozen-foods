@@ -35,6 +35,7 @@ npm run images     # re-optimise photos from raw/ into src/assets (WebP)
 | WhatsApp number, Instagram, address | `src/config/site.ts` |
 | WhatsApp message wording | `src/utils/whatsapp.ts` |
 | Products and their options (brand, flavour, size) | `DEFS` in `src/data/products.ts` |
+| Category tiles (photo, blurb) | `CATEGORY_INFO` in `src/components/Products.tsx`; names in `CATEGORIES` (`src/data/products.ts`) |
 | Prices | `PRICES` in `src/data/products.ts`, by option key (e.g. `"veeba-veeba-mayonnaise-magic-mayo-1-kg": "₹250"`) |
 | Brand colours and fonts | `tailwind.config.js` |
 | Navbar sections | `NAV_ITEMS` in `src/config/site.ts` |
