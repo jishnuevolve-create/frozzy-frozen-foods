@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { MapPin, Send } from "lucide-react";
 import { SITE } from "../config/site";
-import { PRODUCTS } from "../data/products";
+import { CATEGORIES } from "../data/products";
 import { enquiryMessage, openWhatsApp, type EnquiryForm } from "../utils/whatsapp";
 import { InstagramIcon, Reveal, WhatsAppIcon } from "./ui";
 
@@ -18,7 +18,8 @@ function validate(f: EnquiryForm): Errors {
   return e;
 }
 
-const productNames = PRODUCTS.map((p) => (p.brand ? `${p.brand} ${p.name}` : p.name));
+// 201 products is too many for a dropdown, so the form asks for a category.
+const productNames = CATEGORIES.filter((c) => c.id !== "all").map((c) => c.label);
 
 const inputCls =
   "mt-2 block w-full rounded-xl border bg-cream px-4 py-3 text-[1rem] text-charcoal placeholder:text-charcoal/35 transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15";
@@ -153,10 +154,10 @@ export default function Contact() {
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="f-product" className="text-sm font-semibold text-emerald-ink">
-                  Product interested in
+                  Products interested in
                 </label>
                 <select {...field("product")}>
-                  <option value="">Choose a product (optional)</option>
+                  <option value="">Choose a category (optional)</option>
                   {productNames.map((n) => (
                     <option key={n} value={n}>
                       {n}

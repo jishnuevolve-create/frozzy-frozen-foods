@@ -34,17 +34,17 @@ npm run images     # re-optimise photos from raw/ into src/assets (WebP)
 |---|---|
 | WhatsApp number, Instagram, address | `src/config/site.ts` |
 | WhatsApp message wording | `src/utils/whatsapp.ts` |
-| Products, categories, pack sizes, prices | `src/data/products.ts` (add `price: "₹450"` to show a price) |
+| Products, categories, pack sizes | the `ROWS` table in `src/data/products.ts` |
+| Prices | `PRICES` in `src/data/products.ts` (e.g. `"leveza-chick-pop-1-kg": "₹450"`) |
 | Brand colours and fonts | `tailwind.config.js` |
 | Navbar sections | `NAV_ITEMS` in `src/config/site.ts` |
 | SEO title, description, social preview | `index.html` |
 
 ### Product photos
 
-Product cards currently use free **Unsplash** stock photos ([licence](https://unsplash.com/license)) that represent each product type; the page says so under the grid. To use your own pack shot:
+The catalogue lists the 200 items from FROZZY's item list. Each card shows a free **Unsplash** stock photo ([licence](https://unsplash.com/license)) of that *type* of product (fries, mayo, syrup…), not the exact branded pack; the page says so under the grid. The photo for each type is set in `productSources` in `scripts/optimize-images.mjs` (originals in `raw/stock/`).
 
-1. Save it as `raw/products/<product-id>.jpg` (e.g. `raw/products/habit-panko.jpg`; ids are in `src/data/products.ts`).
-2. Run `npm run images`, then `npm run build`.
+To use a real pack photo for a product type, save it as `raw/products/<photo-key>.jpg` (e.g. `raw/products/mayo.jpg`; keys are the last column in `ROWS`), then run `npm run images` and `npm run build`.
 
 The Instagram gallery uses FROZZY's own posts (in `raw/ig/`). To add a newer post, save the image into `raw/ig/`, run `npm run images`, and import it in `src/components/Instagram.tsx`.
 

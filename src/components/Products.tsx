@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CATEGORIES, PRODUCTS, productImage, type Category, type Product } from "../data/products";
 import { createWhatsAppLink, MESSAGES } from "../utils/whatsapp";
@@ -7,7 +7,7 @@ import { Reveal, ScallopEdge, WhatsAppIcon } from "./ui";
 const categoryLabel = (id: Product["category"]) => CATEGORIES.find((c) => c.id === id)?.label ?? "";
 
 function ProductCard({ product }: { product: Product }) {
-  const img = productImage(product.id);
+  const img = productImage(product.photo);
   const title = product.brand ? `${product.brand} ${product.name}` : product.name;
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-cream shadow-card ring-1 ring-forest/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
@@ -34,7 +34,7 @@ function ProductCard({ product }: { product: Product }) {
         {product.brand && (
           <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#9a7b3c]">{product.brand}</p>
         )}
-        <h3 className="mt-1 text-[1.45rem] leading-tight">{product.name}</h3>
+        <h3 className="mt-1 text-[1.3rem] leading-tight">{product.name}</h3>
         <p className="mt-2 text-[0.93rem] leading-relaxed text-charcoal/70">{product.description}</p>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
@@ -60,10 +60,29 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
+const PAGE = 12;
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+const haystack = new Map(PRODUCTS.map((p) => [p.id, norm(`${p.brand ?? ""} ${p.name} ${p.size ?? ""} ${categoryLabel(p.category)}`)]));
+
 export default function Products() {
   const [active, setActive] = useState<Category["id"]>("all");
+  const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(PAGE);
   const reduce = useReducedMotion();
-  const list = useMemo(() => (active === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === active)), [active]);
+  const list = useMemo(() => {
+    const words = norm(query).split(/s+/).filter(Boolean);
+    return PRODUCTS.filter(
+      (p) =>
+        (active === "all" || p.category === active) &&
+        words.every((w) => haystack.get(p.id)!.includes(w)),
+    );
+  }, [active, query]);
+  useEffect(() => setShown(PAGE), [active, query]);
+  const visible = list.slice(0, shown);
 
   return (
     <section id="products" className="relative bg-mist pb-24 sm:pb-32">
@@ -73,7 +92,9 @@ export default function Products() {
           <div className="max-w-2xl">
             <p className="eyebrow">Our Collection</p>
             <h2 className="mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl">Explore Our Frozen Food Collection</h2>
-            <p className="mt-4 text-[1.05rem] text-charcoal/70">Discover food favourites for every occasion.</p>
+            <p className="mt-4 text-[1.05rem] text-charcoal/70">
+              {PRODUCTS.length} products across frozen snacks, chicken, dairy, syrups, sauces, pantry and spices.
+            </p>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-charcoal/60">
             Tap <span className="font-semibold text-forest">Order Now</span> on any product. WhatsApp opens with
@@ -81,10 +102,24 @@ export default function Products() {
           </p>
         </Reveal>
 
+        <div className="mt-10 max-w-md">
+          <label htmlFor="product-search" className="sr-only">
+            Search products
+          </label>
+          <input
+            id="product-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search products or brands, e.g. mayo, Monin, fries"
+            className="block min-h-[48px] w-full rounded-full border border-forest/15 bg-cream px-5 text-[1rem] text-charcoal placeholder:text-charcoal/40 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15"
+          />
+        </div>
+
         <div
           role="tablist"
           aria-label="Filter products by category"
-          className="no-scrollbar -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
+          className="no-scrollbar -mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
         >
           {CATEGORIES.map((c) => {
             const count = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c.id).length;
@@ -110,7 +145,7 @@ export default function Products() {
 
         <motion.ul layout={!reduce} className="mt-8 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence mode="popLayout" initial={false}>
-            {list.map((p, i) => (
+            {visible.map((p, i) => (
               <motion.li
                 key={p.id}
                 layout={!reduce}
@@ -126,9 +161,30 @@ export default function Products() {
           </AnimatePresence>
         </motion.ul>
 
+        {list.length === 0 && (
+          <p className="mt-10 text-center text-charcoal/65">
+            No products match “{query}”. Try another word, or ask us on WhatsApp.
+          </p>
+        )}
+
+        {list.length > shown && (
+          <div className="mt-10 flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShown((n) => n + PAGE * 2)}
+              className="btn-ghost px-7"
+            >
+              Show more products
+            </button>
+            <p className="text-sm text-charcoal/55">
+              Showing {visible.length} of {list.length}
+            </p>
+          </div>
+        )}
+
         <p className="mt-10 text-center text-sm text-charcoal/55">
-          Product photos are for illustration. Stock changes often, so ask us on WhatsApp for brands, pack sizes and
-          prices.
+          Photos show the type of product and are for illustration only (free stock images from Unsplash). Ask us on
+          WhatsApp for prices and availability.
         </p>
       </div>
     </section>
