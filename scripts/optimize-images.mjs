@@ -106,6 +106,13 @@ const productSources = {
 
 const sceneSources = {
   "hero": [S, "1585325701956-60dd9c8553bc", 1700, 1700, "center", true],
+  // one hero photo per category; "hero" above is Frozen Snacks
+  "hero-chicken": ["hero", "chicken", 1500, 1500, "attention", false],
+  "hero-dairy": ["hero", "dairy", 1500, 1500, "attention", false],
+  "hero-drinks": ["hero", "juices", 1500, 1500, "attention", false],
+  "hero-sauces": ["hero", "sauces", 1500, 1500, "south", false],
+  "hero-pantry": ["hero", "pantry", 1500, 1500, "attention", true],
+  "hero-spices": ["hero", "spices", 1500, 1500, "attention", false],
   "about-main": [S, "1670063648721-768ca3e57342", 1600, 1200, "attention", true],
   "retail": [S, "1627662166825-a860471632e4", 1100, 1300],
   "wholesale": [S, "1622021142947-da7dedc7c39a", 1100, 1300],
