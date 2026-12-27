@@ -74,14 +74,14 @@ export default function Navbar() {
           <Logo light={!scrolled} />
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {NAV_ITEMS.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 onClick={go(item.id)}
                 aria-current={active === item.id ? "true" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
                   scrolled
                     ? active === item.id
                       ? "text-navy"
@@ -107,7 +107,7 @@ export default function Navbar() {
             href={createWhatsAppLink(MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${scrolled ? "btn-primary" : "btn bg-white text-navy hover:bg-ice"} hidden !min-h-[44px] !px-5 text-sm sm:!inline-flex`}
+            className={`${scrolled ? "btn-primary" : "btn bg-white text-navy hover:bg-ice"} hidden !min-h-[44px] !px-5 text-sm whitespace-nowrap sm:!inline-flex`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp Order
@@ -115,7 +115,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${scrolled ? "text-navy hover:bg-navy/5" : "text-white hover:bg-white/10"}`}
+            className={`grid h-11 w-11 place-items-center rounded-full xl:hidden ${scrolled ? "text-navy hover:bg-navy/5" : "text-white hover:bg-white/10"}`}
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -133,7 +133,7 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-50 flex flex-col bg-navy-deep text-white lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-navy-deep text-white xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

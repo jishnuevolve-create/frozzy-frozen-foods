@@ -63,7 +63,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <span className="font-['DM_Serif_Display'] text-[1.45rem] tracking-[0.06em]" style={{ color: ink }}>
           FROZZY
         </span>
-        <span className="mt-0.5 text-[0.58rem] font-semibold tracking-[0.32em]" style={{ color: ink, opacity: 0.75 }}>
+        <span className="mt-0.5 whitespace-nowrap text-[0.58rem] font-semibold tracking-[0.32em]" style={{ color: ink, opacity: 0.75 }}>
           FROZEN FOODS
         </span>
       </span>
