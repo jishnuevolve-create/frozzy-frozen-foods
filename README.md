@@ -3,9 +3,18 @@
 Single-page brand website built with React, Vite, TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
 All orders and enquiries go to WhatsApp (+91 70256 45506). There is no cart, checkout or backend.
 
-## Upload to Hostinger (Premium shared hosting)
+## Automatic upload to Hostinger
 
-The ready-to-upload build is **`../frozzy-hostinger-upload.zip`** (about 2 MB).
+`.github/workflows/deploy-hostinger.yml` builds the site and uploads it over FTP after every push to `main`. In GitHub → **Settings → Secrets and variables → Actions**, add:
+
+- Secrets: `HOSTINGER_FTP_HOST`, `HOSTINGER_FTP_USERNAME`, `HOSTINGER_FTP_PASSWORD`
+- Variable: `HOSTINGER_DOMAIN` (only the domain, e.g. `example.com`)
+
+Then run it once from **Actions → Deploy to Hostinger → Run workflow**. It is skipped until the variable exists.
+
+## Manual upload to Hostinger (Premium shared hosting)
+
+The ready-to-upload build is **`../frozzy-hostinger-upload.zip`** (about 8 MB).
 
 1. hPanel → **Websites** → your domain → **File Manager** → open `public_html`.
 2. Delete the default `default.php` / `index.html` placeholder if one is there.
