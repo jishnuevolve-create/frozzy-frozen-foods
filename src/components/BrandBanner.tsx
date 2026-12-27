@@ -5,7 +5,7 @@ import { Reveal, scrollToId } from "./ui";
 
 export default function BrandBanner() {
   return (
-    <section aria-labelledby="banner-heading" className="relative isolate overflow-hidden bg-navy-ink">
+    <section aria-labelledby="banner-heading" className="relative isolate overflow-hidden bg-forest-ink">
       <img
         src={banner}
         srcSet={`${bannerSm} 960w, ${banner} 1920w`}
@@ -16,10 +16,10 @@ export default function BrandBanner() {
         alt=""
         className="absolute inset-0 -z-20 h-full w-full object-cover"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-ink via-navy-ink/75 to-navy-ink/10" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-ink via-forest-ink/75 to-forest-ink/10" />
       <div className="container-site flex min-h-[32rem] flex-col justify-center py-24 sm:min-h-[40rem]">
         <Reveal className="max-w-3xl">
-          <h2 id="banner-heading" className="text-[2.9rem] leading-[0.95] !text-white sm:text-[4.75rem]">
+          <h2 id="banner-heading" className="text-[2.9rem] leading-[0.95] !text-cream sm:text-[4.75rem]">
             Make every meal a little more convenient
           </h2>
           <a
@@ -28,7 +28,7 @@ export default function BrandBanner() {
               e.preventDefault();
               scrollToId("products");
             }}
-            className="btn-crumb mt-10"
+            className="btn-cream mt-10"
           >
             Explore Our Collection <ArrowUp className="h-4 w-4" />
           </a>

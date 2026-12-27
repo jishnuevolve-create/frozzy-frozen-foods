@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
-          className="group fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-[#128C4B] pl-4 pr-4 text-white shadow-[0_12px_30px_-8px_rgba(4,18,38,.55)] sm:bottom-6 sm:right-6"
+          className="group fixed bottom-4 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-[#128C4B] pl-4 pr-4 text-cream shadow-[0_12px_30px_-8px_rgba(0,42,33,.55)] sm:bottom-6 sm:right-6"
           style={{ marginBottom: "env(safe-area-inset-bottom)" }}
         >
           <WhatsAppIcon className="h-6 w-6" />

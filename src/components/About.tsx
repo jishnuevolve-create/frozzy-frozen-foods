@@ -14,7 +14,7 @@ const FACTS = [
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-ice py-24 sm:py-32">
+    <section id="about" className="relative overflow-hidden bg-sage py-24 sm:py-32">
       <div className="container-site">
         <Reveal className="relative">
           <img
@@ -27,7 +27,7 @@ export default function About() {
             alt="Crispy chicken, crinkle fries, a burger and chicken bites laid out on a blue table"
             className="aspect-[4/3] w-full rounded-card object-cover shadow-lift sm:aspect-[2/1]"
           />
-          <Seal className="absolute -bottom-10 right-5 w-24 drop-shadow-xl sm:-bottom-14 sm:right-12 sm:w-36" fill="#0B2747" ink="#FFFFFF" />
+          <Seal className="absolute -bottom-10 right-5 w-24 drop-shadow-xl sm:-bottom-14 sm:right-12 sm:w-36" fill="#004D3D" ink="#FDF5E6" />
         </Reveal>
 
         <div className="mt-20 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
@@ -43,11 +43,11 @@ export default function About() {
               Our store in Taliparamba stocks frozen snacks, cheese, sauces and pantry staples, for family kitchens as
               well as cafés, bakeries and restaurants buying in bulk.
             </p>
-            <dl className="mt-9 border-t border-navy/15">
+            <dl className="mt-9 border-t border-forest/15">
               {FACTS.map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-navy/15 py-3.5">
+                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-forest/15 py-3.5">
                   <dt className="text-charcoal/75">{label}</dt>
-                  <dd className="font-display text-xl font-semibold text-navy-deep">{value}</dd>
+                  <dd className="font-display text-xl font-semibold text-forest-deep">{value}</dd>
                 </div>
               ))}
             </dl>

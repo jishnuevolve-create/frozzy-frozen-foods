@@ -105,13 +105,38 @@ const productSources = {
 };
 
 const sceneSources = {
-  "hero": [S, "1585325701956-60dd9c8553bc", 1700, 1700, "center"],
-  "about-main": [S, "1670063648721-768ca3e57342", 1600, 1200],
+  "hero": [S, "1585325701956-60dd9c8553bc", 1700, 1700, "center", true],
+  "about-main": [S, "1670063648721-768ca3e57342", 1600, 1200, "attention", true],
   "retail": [S, "1627662166825-a860471632e4", 1100, 1300],
   "wholesale": [S, "1622021142947-da7dedc7c39a", 1100, 1300],
   "banner": [S, "1764018292116-003fd7d1a0ba", 1920, 1080],
-  "ice": [S, "1609672919698-a60a3822d5e9", 1400, 1050],
+  "ice": [S, "1609672919698-a60a3822d5e9", 1400, 1050, "attention", true],
 };
+
+// Moves blue and cyan areas to the logo green, keeping their brightness, so
+// scene photos match the brand. Warm colours (the food) are left untouched.
+const LOGO_HUE = 167;
+async function greenBlues(file) {
+  const { data, info } = await sharp(file).rotate().toColourspace("srgb").removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const luma = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const [gr, gg, gb] = [0, 1, (LOGO_HUE - 120) / 60]; // pure logo hue
+  for (let i = 0; i < data.length; i += 3) {
+    const r = data[i], g = data[i + 1], b = data[i + 2];
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    if (!d || max === r) continue;
+    const hue = max === g ? 120 + (60 * (b - r)) / d : 240 + (60 * (r - g)) / d;
+    if (hue <= LOGO_HUE) continue;
+    const w = Math.min(1, (hue - LOGO_HUE) / 12) * Math.min(1, (330 - hue) / 40);
+    if (w <= 0) continue;
+    const c = d * 0.8;
+    const base = Math.max(0, luma(r, g, b) - c * luma(gr, gg, gb));
+    const k = Math.min(1, luma(r, g, b) / (c * luma(gr, gg, gb) || 1));
+    data[i] += w * (base + c * k * gr - r);
+    data[i + 1] += w * (Math.min(255, base + c * k * gg) - g);
+    data[i + 2] += w * (Math.min(255, base + c * k * gb) - b);
+  }
+  return sharp(data, { raw: info }).png({ compressionLevel: 1 }).toBuffer();
+}
 
 fs.mkdirSync(out("products"), { recursive: true });
 fs.mkdirSync(out("images"), { recursive: true });
@@ -127,8 +152,8 @@ for (const [id, [dir, file]] of Object.entries(productSources)) {
   }
 }
 
-for (const [name, [dir, file, w, h, position = "attention"]] of Object.entries(sceneSources)) {
-  const src = raw(dir, `${file}.jpg`);
+for (const [name, [dir, file, w, h, position = "attention", green = false]] of Object.entries(sceneSources)) {
+  const src = green ? await greenBlues(raw(dir, `${file}.jpg`)) : raw(dir, `${file}.jpg`);
   await sharp(src).resize(w, h, { fit: "cover", position }).webp({ quality: 64, effort: 6 }).toFile(out("images", `${name}.webp`));
   const sw = Math.round(w / 2);
   await sharp(src).resize(sw, Math.round(h / 2), { fit: "cover", position }).webp({ quality: 64, effort: 6 }).toFile(out("images", `${name}-sm.webp`));

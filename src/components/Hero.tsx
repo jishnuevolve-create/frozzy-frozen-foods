@@ -19,7 +19,7 @@ export default function Hero() {
         };
 
   return (
-    <section id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-navy-deep text-white">
+    <section id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-forest-deep text-cream">
       <div className="hero-mask absolute inset-x-0 top-0 -z-10 h-[58svh] lg:left-[30%] lg:h-full">
         <img
           src={hero}
@@ -34,16 +34,16 @@ export default function Hero() {
         <Frost className="absolute inset-0 h-full w-full" />
       </div>
       {/* keeps the menu readable over the photo */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-navy-ink/80 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-forest-ink/80 to-transparent" />
 
       <div className="container-site flex flex-1 flex-col justify-end pb-10 pt-[44svh] lg:justify-center lg:pb-12 lg:pt-28">
         <motion.h1
-          className="max-w-[11ch] text-[3.5rem] font-bold leading-[0.9] !text-white sm:text-[5.5rem] lg:text-[clamp(5rem,8.2vw,8.25rem)]"
+          className="max-w-[11ch] text-[3.5rem] font-bold leading-[0.9] !text-cream sm:text-[5.5rem] lg:text-[clamp(5rem,8.2vw,8.25rem)]"
           {...rise(0.1)}
         >
-          Freezer cold. <span className="text-crumb">Golden hot.</span>
+          Freezer cold. <span className="text-gold">Golden hot.</span>
         </motion.h1>
-        <motion.p className="mt-6 max-w-md text-[1.08rem] leading-relaxed text-white/80" {...rise(0.25)}>
+        <motion.p className="mt-6 max-w-md text-[1.08rem] leading-relaxed text-cream/80" {...rise(0.25)}>
           Frozen snacks, chicken, cheese, sauces and syrups from our store in Taliparamba, for home kitchens and for
           businesses. Order in one WhatsApp message.
         </motion.p>
@@ -54,7 +54,7 @@ export default function Hero() {
               e.preventDefault();
               scrollToId("products");
             }}
-            className="btn-crumb"
+            className="btn-cream"
           >
             Explore Our Products <ArrowDown className="h-4 w-4" />
           </a>
@@ -64,7 +64,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <motion.nav aria-label="Product categories" className="border-t border-white/15 bg-navy-ink/50 backdrop-blur-md" {...rise(0.5)}>
+      <motion.nav aria-label="Product categories" className="border-t border-white/15 bg-forest-ink/50 backdrop-blur-md" {...rise(0.5)}>
         <ul className="container-site no-scrollbar flex gap-7 overflow-x-auto lg:justify-between">
           {CATEGORIES.map((c) =>
             c.id === "all" ? null : (
@@ -72,7 +72,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => openCategory(c.id)}
-                  className="min-h-[58px] text-[0.95rem] font-medium text-white/80 transition-colors hover:text-crumb"
+                  className="min-h-[58px] text-[0.95rem] font-medium text-cream/80 transition-colors hover:text-gold"
                 >
                   {c.label}
                 </button>

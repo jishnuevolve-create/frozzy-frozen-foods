@@ -9,21 +9,21 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-frost font-sans text-charcoal antialiased;
+    @apply bg-cream font-sans text-charcoal antialiased;
     overflow-x: hidden;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-semibold text-navy-deep;
+    @apply font-display font-semibold text-forest-deep;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
   ::selection {
-    @apply bg-cyan/40 text-navy-ink;
+    @apply bg-gold/50 text-forest-ink;
   }
   :focus-visible {
-    outline: 2px solid #4cc3e0;
+    outline: 2px solid #a8813a;
     outline-offset: 3px;
   }
   img {
@@ -46,16 +46,16 @@
     @apply inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-6 text-[0.97rem] font-semibold transition duration-200 ease-out active:scale-[0.98];
   }
   .btn-primary {
-    @apply btn bg-navy text-white hover:bg-navy-ink;
+    @apply btn bg-forest text-cream hover:bg-forest-ink;
   }
   .btn-ghost {
-    @apply btn border border-navy/20 text-navy hover:border-navy hover:bg-navy/5;
+    @apply btn border border-forest/20 text-forest hover:border-forest hover:bg-forest/5;
   }
-  .btn-crumb {
-    @apply btn bg-crumb text-navy-ink hover:bg-[#ffbd5e];
+  .btn-cream {
+    @apply btn bg-cream text-forest-ink hover:bg-white;
   }
   .btn-glass {
-    @apply btn border border-white/30 bg-white/5 text-white backdrop-blur-sm hover:border-white/70 hover:bg-white/10;
+    @apply btn border border-white/30 bg-white/5 text-cream backdrop-blur-sm hover:border-white/70 hover:bg-white/10;
   }
 }
 
@@ -66,7 +66,7 @@
   display: none;
 }
 
-/* Hero photo dissolves into the navy page on the text side */
+/* Hero photo dissolves into the forest page on the text side */
 .hero-mask {
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 34%);
   mask-image: linear-gradient(to top, transparent 0, #000 34%);

@@ -47,7 +47,7 @@ export default function Instagram() {
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block overflow-hidden rounded-2xl bg-ice sm:rounded-3xl"
+                  className="group relative block overflow-hidden rounded-2xl bg-sage sm:rounded-3xl"
                 >
                   <img
                     src={p.src}
@@ -58,8 +58,8 @@ export default function Instagram() {
                     alt={p.alt}
                     className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-navy">
+                  <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-forest-deep/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-forest">
                       <ArrowUpRight className="h-5 w-5" />
                     </span>
                   </span>

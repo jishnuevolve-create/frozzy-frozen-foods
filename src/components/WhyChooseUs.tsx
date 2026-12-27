@@ -22,13 +22,13 @@ const FEATURES = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-frozzy" className="relative isolate overflow-hidden bg-navy-deep py-24 text-white sm:py-32">
+    <section id="why-frozzy" className="relative isolate overflow-hidden bg-forest-deep py-24 text-cream sm:py-32">
       <img src={ice} alt="" width={1400} height={1050} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25 mix-blend-luminosity" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/40" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-deep via-forest-deep/85 to-forest-deep/40" />
       <div className="container-site">
         <Reveal className="max-w-3xl">
-          <h2 className="h-section !text-white">Why kitchens choose FROZZY</h2>
-          <p className="mt-6 max-w-xl text-[1.08rem] leading-relaxed text-white/75">
+          <h2 className="h-section !text-cream">Why kitchens choose FROZZY</h2>
+          <p className="mt-6 max-w-xl text-[1.08rem] leading-relaxed text-cream/75">
             A neighbourhood frozen food store that keeps ordering simple, whether you need one pack or a hundred.
           </p>
         </Reveal>
@@ -36,8 +36,8 @@ export default function WhyChooseUs() {
           {FEATURES.map((f, i) => (
             <li key={f.title} className="border-t border-white/20 py-8 sm:py-10">
               <Reveal delay={(i % 2) * 0.08}>
-                <h3 className="text-[1.6rem] leading-tight !text-white sm:text-[2rem]">{f.title}</h3>
-                <p className="mt-3 max-w-md leading-relaxed text-white/75">{f.text}</p>
+                <h3 className="text-[1.6rem] leading-tight !text-cream sm:text-[2rem]">{f.title}</h3>
+                <p className="mt-3 max-w-md leading-relaxed text-cream/75">{f.text}</p>
               </Reveal>
             </li>
           ))}

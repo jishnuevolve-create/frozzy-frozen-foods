@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#0B2747", deep: "#071B35", ink: "#041226" },
-        cyan: "#4CC3E0", // icy highlight, for dark backgrounds
-        glacier: "#0B6B8A", // same hue, dark enough for text on white
-        ice: "#E8F3F8",
-        frost: "#F7FBFD",
-        crumb: "#F4AB45", // warm golden accent
-        charcoal: "#1E2832",
+        // Sampled from the FROZZY logo: deep green and cream
+        forest: { DEFAULT: "#004D3D", deep: "#003D30", ink: "#002A21" },
+        cream: "#FDF5E6",
+        sage: "#E2ECDF", // light tint of the logo green, for alternate sections
+        moss: "#2F6B55", // mid green for small text on light backgrounds
+        gold: "#D8B979", // small accent
+        charcoal: "#24302B",
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
@@ -19,8 +19,8 @@ export default {
       maxWidth: { site: "84rem" },
       borderRadius: { card: "1.25rem" },
       boxShadow: {
-        card: "0 1px 2px rgba(7,27,53,.05), 0 16px 36px -18px rgba(7,27,53,.22)",
-        lift: "0 2px 4px rgba(7,27,53,.08), 0 30px 60px -20px rgba(7,27,53,.38)",
+        card: "0 1px 2px rgba(0,42,33,.05), 0 16px 36px -18px rgba(0,42,33,.22)",
+        lift: "0 2px 4px rgba(0,42,33,.08), 0 30px 60px -20px rgba(0,42,33,.38)",
       },
     },
   },

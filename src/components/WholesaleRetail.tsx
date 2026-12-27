@@ -10,7 +10,7 @@ const WHOLESALE = ["Enquire about bulk orders", "Request product information", "
 
 function Panel({ photo, alt, title, items, children }: { photo: string; alt: string; title: string; items: string[]; children: ReactNode }) {
   return (
-    <div className="group relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden rounded-card p-7 text-white sm:min-h-[42rem] sm:p-10">
+    <div className="group relative isolate flex min-h-[34rem] flex-col justify-end overflow-hidden rounded-card p-7 text-cream sm:min-h-[42rem] sm:p-10">
       <img
         src={photo}
         alt={alt}
@@ -19,9 +19,9 @@ function Panel({ photo, alt, title, items, children }: { photo: string; alt: str
         loading="lazy"
         className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink via-navy-ink/75 via-45% to-navy-ink/5" />
-      <h3 className="text-[2.1rem] leading-none !text-white sm:text-[2.75rem]">{title}</h3>
-      <ul className="mt-5 space-y-2 text-white/85">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-ink via-forest-ink/75 via-45% to-forest-ink/5" />
+      <h3 className="text-[2.1rem] leading-none !text-cream sm:text-[2.75rem]">{title}</h3>
+      <ul className="mt-5 space-y-2 text-cream/85">
         {items.map((t) => (
           <li key={t}>{t}</li>
         ))}
@@ -33,7 +33,7 @@ function Panel({ photo, alt, title, items, children }: { photo: string; alt: str
 
 export default function WholesaleRetail() {
   return (
-    <section id="wholesale-retail" className="bg-frost py-24 sm:py-32">
+    <section id="wholesale-retail" className="bg-cream py-24 sm:py-32">
       <div className="container-site">
         <Reveal className="grid items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <h2 className="h-section max-w-[14ch]">Frozen food solutions for every need</h2>
@@ -51,7 +51,7 @@ export default function WholesaleRetail() {
                   e.preventDefault();
                   scrollToId("products");
                 }}
-                className="btn bg-white text-navy hover:bg-ice"
+                className="btn bg-white text-forest hover:bg-sage"
               >
                 Shop Retail <ArrowUp className="h-4 w-4" />
               </a>
@@ -59,7 +59,7 @@ export default function WholesaleRetail() {
           </Reveal>
           <Reveal delay={0.1}>
             <Panel photo={wholesale} alt="Chef working in a restaurant kitchen" title="For your business" items={WHOLESALE}>
-              <a href={createWhatsAppLink(MESSAGES.wholesale)} target="_blank" rel="noopener noreferrer" className="btn-crumb">
+              <a href={createWhatsAppLink(MESSAGES.wholesale)} target="_blank" rel="noopener noreferrer" className="btn-cream">
                 <WhatsAppIcon className="h-[18px] w-[18px]" /> Wholesale Enquiry
               </a>
             </Panel>

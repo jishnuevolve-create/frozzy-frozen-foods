@@ -81,7 +81,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
       <button
         type="button"
         onClick={onOpen}
-        className="relative block aspect-square overflow-hidden rounded-card bg-ice text-left shadow-card transition-shadow duration-500 group-hover:shadow-lift"
+        className="relative block aspect-square overflow-hidden rounded-card bg-sage text-left shadow-card transition-shadow duration-500 group-hover:shadow-lift"
         aria-label={`See details for ${product.name}`}
       >
         <div className="h-full w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]">
@@ -91,7 +91,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
           />
         </div>
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[0.78rem] font-semibold text-navy backdrop-blur">
+        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[0.78rem] font-semibold text-forest backdrop-blur">
           {categoryLabel(product.category)}
         </span>
       </button>
@@ -99,8 +99,8 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
       <div className="flex flex-1 flex-col pt-5">
         <h3 className="text-[1.45rem] leading-tight">{product.name}</h3>
         <p className="mt-1.5 leading-relaxed text-charcoal/75">{product.description}</p>
-        {details && <p className="mt-2 text-[0.93rem] font-semibold text-glacier">{details}</p>}
-        {single?.price && <p className="mt-2 font-display text-xl font-semibold text-navy">{single.price}</p>}
+        {details && <p className="mt-2 text-[0.93rem] font-semibold text-moss">{details}</p>}
+        {single?.price && <p className="mt-2 font-display text-xl font-semibold text-forest">{single.price}</p>}
 
         <div className="mt-auto flex gap-2 pt-5">
           {single ? (
@@ -115,7 +115,7 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: () => void
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Ask about ${product.name} on WhatsApp`}
-                className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full border border-navy/20 text-navy transition-colors hover:border-[#128C4B] hover:bg-[#128C4B] hover:text-white"
+                className="grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full border border-forest/20 text-forest transition-colors hover:border-[#128C4B] hover:bg-[#128C4B] hover:text-cream"
               >
                 <WhatsAppIcon className="h-5 w-5" />
               </a>
@@ -164,7 +164,7 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-navy-deep/60 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-forest-deep/60 backdrop-blur-sm sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -185,13 +185,13 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-navy shadow-card backdrop-blur hover:bg-white"
+          className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-2xl leading-none text-forest shadow-card backdrop-blur hover:bg-white"
           aria-label="Close"
         >
           ×
         </button>
 
-        <div className="h-[26vh] shrink-0 bg-ice md:h-auto md:w-[44%]">
+        <div className="h-[26vh] shrink-0 bg-sage md:h-auto md:w-[44%]">
           <Photo
             photo={current.photo ?? product.photo}
             alt={`${variantTitle(product, current)}, representative photo`}
@@ -200,7 +200,7 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 sm:p-8">
-          <p className="text-sm font-semibold text-glacier">
+          <p className="text-sm font-semibold text-moss">
             {categoryLabel(product.category)}
           </p>
           <h3 id="product-dialog-title" className="mt-2 pr-10 text-[1.8rem] leading-tight">
@@ -212,7 +212,7 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
             const ok = new Set(compatible(axis).map((x) => x[axis]));
             return (
               <fieldset key={axis} className="mt-6">
-                <legend className="text-sm font-semibold text-navy-deep">
+                <legend className="text-sm font-semibold text-forest-deep">
                   {labels[axis]}
                   <span className="ml-2 font-normal text-charcoal/70">{current[axis] ?? "—"}</span>
                 </legend>
@@ -227,10 +227,10 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
                         onClick={() => choose(axis, value)}
                         className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors ${
                           selected
-                            ? "border-navy bg-navy text-white"
+                            ? "border-forest bg-forest text-cream"
                             : ok.has(value)
-                              ? "border-navy/20 bg-white text-navy-deep hover:border-navy/50"
-                              : "border-dashed border-navy/20 bg-transparent text-charcoal/70 hover:border-navy/40"
+                              ? "border-forest/20 bg-white text-forest-deep hover:border-forest/50"
+                              : "border-dashed border-forest/20 bg-transparent text-charcoal/70 hover:border-forest/40"
                         }`}
                       >
                         {value}
@@ -242,12 +242,12 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
             );
           })}
 
-          <div className="mt-7 rounded-2xl bg-ice p-4 text-sm">
-            <p className="font-semibold text-navy-deep">Your choice</p>
+          <div className="mt-7 rounded-2xl bg-sage p-4 text-sm">
+            <p className="font-semibold text-forest-deep">Your choice</p>
             <p className="mt-1 text-charcoal/80">
               {[brandLine, product.name, current.type, current.size].filter(Boolean).join(" · ")}
             </p>
-            <p className={`mt-1 ${current.price ? "font-display text-xl text-navy" : "text-charcoal/70"}`}>
+            <p className={`mt-1 ${current.price ? "font-display text-xl text-forest" : "text-charcoal/70"}`}>
               {current.price ?? "Ask for price on WhatsApp"}
             </p>
           </div>
@@ -299,18 +299,18 @@ function CategoryTile({ id, label, onOpen }: { id: CatId; label: string; onOpen:
     <button
       type="button"
       onClick={onOpen}
-      className="group relative isolate flex h-full min-h-[21rem] w-full flex-col justify-end overflow-hidden rounded-card p-6 text-left text-white lg:min-h-[25rem] lg:p-8"
+      className="group relative isolate flex h-full min-h-[21rem] w-full flex-col justify-end overflow-hidden rounded-card p-6 text-left text-cream lg:min-h-[25rem] lg:p-8"
     >
       <div className="absolute inset-0 -z-20 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]">
         <Photo photo={info.photo} alt="" sizes="(min-width: 1024px) 50vw, (min-width: 640px) 45vw, 92vw" />
       </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-ink via-navy-ink/50 via-40% to-transparent" />
-      <span className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white text-navy transition-colors duration-300 group-hover:bg-crumb">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-ink via-forest-ink/50 via-40% to-transparent" />
+      <span className="absolute right-5 top-5 grid h-12 w-12 place-items-center rounded-full bg-white text-forest transition-colors duration-300 group-hover:bg-gold">
         <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h3 className="text-[2rem] leading-none !text-white lg:text-[2.4rem]">{label}</h3>
-      <p className="mt-3 max-w-sm leading-relaxed text-white/85">{info.blurb}</p>
-      <p className="mt-3 text-[0.93rem] font-semibold text-cyan">See {plural(inCategory(id).length, "product")}</p>
+      <h3 className="text-[2rem] leading-none !text-cream lg:text-[2.4rem]">{label}</h3>
+      <p className="mt-3 max-w-sm leading-relaxed text-cream/85">{info.blurb}</p>
+      <p className="mt-3 text-[0.93rem] font-semibold text-gold">See {plural(inCategory(id).length, "product")}</p>
     </button>
   );
 }
@@ -386,7 +386,7 @@ export default function Products() {
   const current = CATS.find((c) => c.id === active);
 
   return (
-    <section id="products" className="relative bg-frost py-24 sm:py-32">
+    <section id="products" className="relative bg-cream py-24 sm:py-32">
       <div className="container-site">
         <Reveal className="grid items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <h2 className="h-section max-w-[13ch]">Explore our frozen food collection</h2>
@@ -406,7 +406,7 @@ export default function Products() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search all products, e.g. mayo, Monin, fries"
-            className="block min-h-[48px] w-full rounded-full border border-navy/15 bg-white px-5 text-[1rem] text-charcoal placeholder:text-charcoal/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
+            className="block min-h-[48px] w-full rounded-full border border-forest/15 bg-white px-5 text-[1rem] text-charcoal placeholder:text-charcoal/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15"
           />
         </div>
 
@@ -416,7 +416,7 @@ export default function Products() {
               <h3 className="text-[1.7rem] leading-tight">
                 {results.length ? `${plural(results.length, "result")} for “${query.trim()}”` : `No results for “${query.trim()}”`}
               </h3>
-              <button type="button" onClick={() => setQuery("")} className="text-sm font-semibold text-navy underline-offset-4 hover:underline">
+              <button type="button" onClick={() => setQuery("")} className="text-sm font-semibold text-forest underline-offset-4 hover:underline">
                 Clear search
               </button>
             </div>
@@ -455,12 +455,12 @@ export default function Products() {
                     onClick={() => !selected && openCategory(c.id)}
                     className={`flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors ${
                       selected
-                        ? "border-navy bg-navy text-white"
-                        : "border-navy/15 bg-white text-navy-deep hover:border-navy/40"
+                        ? "border-forest bg-forest text-cream"
+                        : "border-forest/15 bg-white text-forest-deep hover:border-forest/40"
                     }`}
                   >
                     {c.label}
-                    <span className={`text-sm ${selected ? "text-crumb" : "text-charcoal/70"}`}>{inCategory(c.id).length}</span>
+                    <span className={`text-sm ${selected ? "text-gold" : "text-charcoal/70"}`}>{inCategory(c.id).length}</span>
                   </button>
                 );
               })}
@@ -480,14 +480,14 @@ export default function Products() {
                   href={createWhatsAppLink(MESSAGES.general)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-full min-h-[15rem] w-full flex-col justify-end rounded-card bg-navy p-6 text-white transition-colors hover:bg-navy-ink lg:p-8"
+                  className="flex h-full min-h-[15rem] w-full flex-col justify-end rounded-card bg-forest p-6 text-cream transition-colors hover:bg-forest-ink lg:p-8"
                 >
-                  <WhatsAppIcon className="mb-auto h-9 w-9 text-crumb" />
-                  <h3 className="mt-8 text-[1.7rem] leading-tight !text-white">Can’t find something?</h3>
-                  <p className="mt-2 leading-relaxed text-white/75">
+                  <WhatsAppIcon className="mb-auto h-9 w-9 text-gold" />
+                  <h3 className="mt-8 text-[1.7rem] leading-tight !text-cream">Can’t find something?</h3>
+                  <p className="mt-2 leading-relaxed text-cream/75">
                     Ask us on WhatsApp for prices, stock and wholesale orders.
                   </p>
-                  <span className="mt-4 font-semibold text-crumb">Chat with us</span>
+                  <span className="mt-4 font-semibold text-gold">Chat with us</span>
               </a>
             </Reveal>
           </div>
