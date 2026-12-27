@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import pantry from "../assets/images/about-pantry.webp";
-import pantrySm from "../assets/images/about-pantry-sm.webp";
-import spices from "../assets/images/about-spices-sm.webp";
+import mainPhoto from "../assets/images/about-main.webp";
+import mainPhotoSm from "../assets/images/about-main-sm.webp";
+import inset from "../assets/images/about-inset-sm.webp";
 import { Reveal, scrollToId } from "./ui";
 
 export default function About() {
@@ -39,23 +39,23 @@ export default function About() {
         <Reveal className="relative order-1 lg:order-2" delay={0.1}>
           <div className="relative mr-auto aspect-[11/13] w-[86%] overflow-hidden rounded-[2.5rem] rounded-tr-[10rem] shadow-card">
             <img
-              src={pantry}
-              srcSet={`${pantrySm} 550w, ${pantry} 1100w`}
+              src={mainPhoto}
+              srcSet={`${mainPhotoSm} 550w, ${mainPhoto} 1100w`}
               sizes="(min-width: 1024px) 40vw, 86vw"
               width={1100}
               height={1300}
               loading="lazy"
-              alt="Shelves stocked with jars of pantry ingredients"
+              alt="Crispy chicken and fried snacks served with ketchup and mustard dips"
               className="h-full w-full object-cover"
             />
           </div>
           <div className="absolute -bottom-8 right-0 w-[40%] rotate-3 overflow-hidden rounded-[1.75rem] border-[6px] border-cream shadow-lift">
             <img
-              src={spices}
+              src={inset}
               width={280}
               height={280}
               loading="lazy"
-              alt="Spoons of colourful spices and seasonings"
+              alt="Glass of mango smoothie beside fresh mangoes"
               className="aspect-square w-full object-cover"
             />
           </div>
