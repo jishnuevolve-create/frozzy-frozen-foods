@@ -21,7 +21,7 @@ interface SealProps {
 }
 
 /** Full circular badge: FROZZY across the top, FROZEN FOODS around the bottom. */
-export function Seal({ className, fill = "#FFF7E8", ink = "#005541", title = "FROZZY Frozen Foods" }: SealProps) {
+export function Seal({ className, fill = "#FFFFFF", ink = "#0B2747", title = "FROZZY Frozen Foods" }: SealProps) {
   const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="0 0 100 100" className={className} role="img" aria-label={title}>
@@ -52,15 +52,15 @@ export function Seal({ className, fill = "#FFF7E8", ink = "#005541", title = "FR
 
 /** Compact logo for the navbar: small seal + wordmark. */
 export function Logo({ light = false }: { light?: boolean }) {
-  const ink = light ? "#FFF7E8" : "#005541";
+  const ink = light ? "#FFFFFF" : "#0B2747";
   return (
     <span className="flex items-center gap-2.5">
       <svg viewBox="0 0 100 100" className="h-10 w-10 shrink-0" aria-hidden="true">
         <path d={SEAL} fill={ink} />
-        <FMark color={light ? "#005541" : "#FFF7E8"} />
+        <FMark color={light ? "#0B2747" : "#FFFFFF"} />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.45rem] tracking-[0.06em]" style={{ color: ink }}>
+        <span className="font-['DM_Serif_Display'] text-[1.45rem] tracking-[0.06em]" style={{ color: ink }}>
           FROZZY
         </span>
         <span className="mt-0.5 text-[0.58rem] font-semibold tracking-[0.32em]" style={{ color: ink, opacity: 0.75 }}>

@@ -1,69 +1,68 @@
 import { ArrowRight } from "lucide-react";
-import mainPhoto from "../assets/images/about-main.webp";
-import mainPhotoSm from "../assets/images/about-main-sm.webp";
-import inset from "../assets/images/about-inset-sm.webp";
+import photo from "../assets/images/about-main.webp";
+import photoSm from "../assets/images/about-main-sm.webp";
+import { CATEGORIES, ITEM_COUNT, PRODUCTS } from "../data/products";
+import { Seal } from "./Logo";
 import { Reveal, scrollToId } from "./ui";
+
+const FACTS = [
+  ["In Taliparamba", "since 2025"],
+  ["Products", String(PRODUCTS.length)],
+  ["Pack, brand and flavour options", String(ITEM_COUNT)],
+  ["Categories", String(CATEGORIES.length - 1)],
+];
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-cream py-20 sm:py-28">
-      <div className="container-site grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal className="order-2 max-w-lg lg:order-1">
-          <p className="eyebrow">About FROZZY</p>
-          <h2 className="mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl">Your Everyday Frozen Food Partner</h2>
-          <p className="mt-6 text-[1.05rem] leading-relaxed text-charcoal/75">
-            At FROZZY Frozen Foods, we make discovering and ordering frozen food simple and convenient. From everyday
-            favourites to exciting food choices, we bring a carefully presented selection of products to your doorstep.
-          </p>
-          <p className="mt-4 leading-relaxed text-charcoal/75">
-            Our store in Taliparamba stocks frozen snacks, cheese, sauces and pantry staples, for family kitchens as
-            well as cafés, bakeries and restaurants buying in bulk.
-          </p>
-          <a
-            href="#products"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId("products");
-            }}
-            className="group mt-9 inline-flex items-center gap-3 font-semibold text-forest"
-          >
-            <span className="border-b border-forest/30 pb-1 transition-colors group-hover:border-forest">
-              Discover Our Collection
-            </span>
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-forest text-cream transition-transform group-hover:translate-x-1">
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </a>
+    <section id="about" className="relative overflow-hidden bg-ice py-24 sm:py-32">
+      <div className="container-site">
+        <Reveal className="relative">
+          <img
+            src={photo}
+            srcSet={`${photoSm} 800w, ${photo} 1600w`}
+            sizes="(min-width: 1344px) 1250px, 94vw"
+            width={1600}
+            height={1200}
+            loading="lazy"
+            alt="Crispy chicken, crinkle fries, a burger and chicken bites laid out on a blue table"
+            className="aspect-[4/3] w-full rounded-card object-cover shadow-lift sm:aspect-[2/1]"
+          />
+          <Seal className="absolute -bottom-10 right-5 w-24 drop-shadow-xl sm:-bottom-14 sm:right-12 sm:w-36" fill="#0B2747" ink="#FFFFFF" />
         </Reveal>
 
-        <Reveal className="relative order-1 lg:order-2" delay={0.1}>
-          <div className="relative mr-auto aspect-[11/13] w-[86%] overflow-hidden rounded-[2.5rem] rounded-tr-[10rem] shadow-card">
-            <img
-              src={mainPhoto}
-              srcSet={`${mainPhotoSm} 550w, ${mainPhoto} 1100w`}
-              sizes="(min-width: 1024px) 40vw, 86vw"
-              width={1100}
-              height={1300}
-              loading="lazy"
-              alt="Crispy chicken and fried snacks served with ketchup and mustard dips"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="absolute -bottom-8 right-0 w-[40%] rotate-3 overflow-hidden rounded-[1.75rem] border-[6px] border-cream shadow-lift">
-            <img
-              src={inset}
-              width={280}
-              height={280}
-              loading="lazy"
-              alt="Glass of mango smoothie beside fresh mangoes"
-              className="aspect-square w-full object-cover"
-            />
-          </div>
-          <div className="absolute -left-3 top-10 hidden rounded-2xl bg-forest px-5 py-4 text-cream shadow-lift sm:block">
-            <p className="font-display text-3xl leading-none">Since 2025</p>
-            <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.18em] text-cream/70">Taliparamba, Kannur</p>
-          </div>
-        </Reveal>
+        <div className="mt-20 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+          <Reveal>
+            <h2 className="h-section max-w-[16ch]">Your everyday frozen food partner</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="lead">
+              At FROZZY Frozen Foods, we make discovering and ordering frozen food simple and convenient. From everyday
+              favourites to exciting food choices, we bring a carefully presented selection of products to your doorstep.
+            </p>
+            <p className="lead mt-4">
+              Our store in Taliparamba stocks frozen snacks, cheese, sauces and pantry staples, for family kitchens as
+              well as cafés, bakeries and restaurants buying in bulk.
+            </p>
+            <dl className="mt-9 border-t border-navy/15">
+              {FACTS.map(([label, value]) => (
+                <div key={label} className="flex items-baseline justify-between gap-6 border-b border-navy/15 py-3.5">
+                  <dt className="text-charcoal/75">{label}</dt>
+                  <dd className="font-display text-xl font-semibold text-navy-deep">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href="#products"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("products");
+              }}
+              className="btn-primary mt-9"
+            >
+              Discover Our Collection <ArrowRight className="h-4 w-4" />
+            </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

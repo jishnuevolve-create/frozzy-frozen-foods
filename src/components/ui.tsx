@@ -17,17 +17,6 @@ export function Reveal({ delay = 0, y = 24, children, ...rest }: { delay?: numbe
   );
 }
 
-/** Wavy seal-edge strip. `color` is the colour of the section it belongs to. */
-export function ScallopEdge({ color, direction = "down", className = "" }: { color: string; direction?: "down" | "up"; className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`${direction === "down" ? "scallop-down" : "scallop-up"} w-full ${className}`}
-      style={{ ["--c" as string]: color }}
-    />
-  );
-}
-
 export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -51,3 +40,7 @@ export const scrollToId = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   history.replaceState(null, "", id === "home" ? window.location.pathname : `#${id}`);
 };
+
+/** Opens one category inside the Products section, from anywhere on the page. */
+export const CATEGORY_EVENT = "frozzy:category";
+export const openCategory = (id: string) => window.dispatchEvent(new CustomEvent(CATEGORY_EVENT, { detail: id }));

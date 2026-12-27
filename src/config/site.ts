@@ -23,8 +23,8 @@ export interface NavItem {
 /** Order here = order in the navbar and footer. Each id must match a section id. */
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About" },
   { id: "products", label: "Products" },
+  { id: "about", label: "Our Story" },
   { id: "why-frozzy", label: "Why FROZZY" },
   { id: "wholesale-retail", label: "Wholesale & Retail" },
   { id: "contact", label: "Contact" },

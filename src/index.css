@@ -5,26 +5,26 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-cream font-sans text-charcoal antialiased;
+    @apply bg-frost font-sans text-charcoal antialiased;
     overflow-x: hidden;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-normal text-emerald-ink;
-    letter-spacing: -0.01em;
+    @apply font-display font-semibold text-navy-deep;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   ::selection {
-    @apply bg-gold/50 text-emerald-ink;
+    @apply bg-cyan/40 text-navy-ink;
   }
   :focus-visible {
-    outline: 2px solid #d8b979;
+    outline: 2px solid #4cc3e0;
     outline-offset: 3px;
-    border-radius: 6px;
   }
   img {
     @apply select-none;
@@ -35,48 +35,28 @@
   .container-site {
     @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
   }
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-forest;
+  /* Section heading and lead paragraph */
+  .h-section {
+    @apply text-[2.35rem] leading-[1.02] sm:text-[3.4rem] lg:text-[4rem];
   }
-  .eyebrow::before {
-    content: "";
-    @apply h-px w-6 bg-gold;
+  .lead {
+    @apply text-[1.08rem] leading-relaxed text-charcoal/75;
   }
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold transition duration-200 ease-out active:scale-[0.98];
+    @apply inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full px-6 text-[0.97rem] font-semibold transition duration-200 ease-out active:scale-[0.98];
   }
   .btn-primary {
-    @apply btn bg-forest text-cream hover:bg-emerald-ink;
+    @apply btn bg-navy text-white hover:bg-navy-ink;
   }
   .btn-ghost {
-    @apply btn border border-forest/25 text-forest hover:border-forest hover:bg-forest/5;
+    @apply btn border border-navy/20 text-navy hover:border-navy hover:bg-navy/5;
   }
-  .btn-cream {
-    @apply btn bg-cream text-emerald-ink hover:bg-white;
+  .btn-crumb {
+    @apply btn bg-crumb text-navy-ink hover:bg-[#ffbd5e];
   }
-  .btn-gold {
-    @apply btn bg-gold text-emerald-ink hover:bg-[#e3c88f];
+  .btn-glass {
+    @apply btn border border-white/30 bg-white/5 text-white backdrop-blur-sm hover:border-white/70 hover:bg-white/10;
   }
-}
-
-/* Scalloped edge — the wavy outline of the FROZZY seal, used between sections */
-.scallop-down,
-.scallop-up {
-  --bump: 26px;
-  height: calc(var(--bump) / 2);
-  background-size: var(--bump) calc(var(--bump) / 2);
-  background-repeat: repeat-x;
-  background-position: center;
-}
-.scallop-down {
-  background-image: radial-gradient(circle at 50% 0, var(--c) calc(var(--bump) / 2 - 0.5px), transparent calc(var(--bump) / 2));
-}
-.scallop-up {
-  background-image: radial-gradient(circle at 50% 100%, var(--c) calc(var(--bump) / 2 - 0.5px), transparent calc(var(--bump) / 2));
-}
-
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .no-scrollbar {
@@ -86,21 +66,21 @@
   display: none;
 }
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
+/* Hero photo dissolves into the navy page on the text side */
+.hero-mask {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 34%);
+  mask-image: linear-gradient(to top, transparent 0, #000 34%);
 }
-.spin-slow {
-  animation: spin-slow 28s linear infinite;
+@media (min-width: 1024px) {
+  .hero-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%);
+    mask-image: linear-gradient(to right, transparent 0, #000 38%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .spin-slow {
-    animation: none;
   }
   *,
   *::before,

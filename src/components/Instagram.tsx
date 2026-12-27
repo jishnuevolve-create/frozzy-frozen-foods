@@ -16,20 +16,19 @@ const POSTS = [
   { src: nutalia, alt: "Nutalia Hazelnut Paste, available in store" },
   { src: wholesale, alt: "Wholesale and retail available at FROZZY Frozen Foods" },
   { src: habitScheme, alt: "Habit special scheme: panko, pasta, jalapeños and olives" },
-  { src: christmas, alt: "Christmas post with chicken tenders, mixed vegetables and ice cream" },
+  { src: christmas, alt: "Christmas post with chicken tenders, mixed vegetables and ice white" },
   { src: newYear, alt: "Happy New Year 2026 from FROZZY Frozen Foods" },
   { src: opening, alt: "Invitation to the opening of FROZZY Frozen Foods, 31 December 2025" },
 ];
 
 export default function Instagram() {
   return (
-    <section aria-labelledby="ig-heading" className="bg-cream py-24 sm:py-32">
+    <section aria-labelledby="ig-heading" className="bg-white py-24 sm:py-32">
       <div className="container-site">
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="eyebrow">{SITE.instagramHandle}</p>
-            <h2 id="ig-heading" className="mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl">
-              Follow the FROZZY Experience
+            <h2 id="ig-heading" className="h-section">
+              Follow the FROZZY experience
             </h2>
             <p className="mt-4 text-[1.05rem] text-charcoal/70">
               Discover our products, latest updates, and food inspiration.
@@ -48,7 +47,7 @@ export default function Instagram() {
                   href={SITE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block overflow-hidden rounded-2xl bg-sage sm:rounded-3xl"
+                  className="group relative block overflow-hidden rounded-2xl bg-ice sm:rounded-3xl"
                 >
                   <img
                     src={p.src}
@@ -59,8 +58,8 @@ export default function Instagram() {
                     alt={p.alt}
                     className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
-                  <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-emerald-ink/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-cream text-forest">
+                  <span className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-navy-deep/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-navy">
                       <ArrowUpRight className="h-5 w-5" />
                     </span>
                   </span>

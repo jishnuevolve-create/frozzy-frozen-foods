@@ -124,6 +124,19 @@ const DESCRIPTIONS: Record<string, string> = {
   herbs: "Dried herbs for pizza, pasta and grills.",
   flakes: "Chilli flakes.",
   marinade: "Marinade and base for tandoori and grills.",
+  rawlollipop: "Frozen chicken lollipop, ready to marinate and cook.",
+  davinci: "Flavoured syrup for mocktails, sodas and coffees.",
+  monin: "Flavoured syrup for mocktails, sodas and coffees.",
+  barisco: "Flavoured syrup for mocktails, sodas and shakes.",
+  maraca: "Fruit crush for juices, shakes and desserts.",
+  foodritemayo: "Creamy mayo for salads, burgers and wraps.",
+  dressing: "Creamy dressings for salads, burgers and wraps.",
+  sweetchilli: "Sweet and spicy dip for snacks and rolls.",
+  sriracha: "Hot chilli sauce for noodles, wraps and dips.",
+  chipotle: "Smoky chipotle sauce for wraps, burgers and grills.",
+  momochutney: "Spicy chutney for momos and snacks.",
+  oregano: "Dried oregano for pizza, pasta and grills.",
+  spicemix: "Seasoning mixes and breading for fried and grilled food.",
   chai: "Tea premix for quick, consistent chai.",
 };
 
@@ -188,7 +201,7 @@ const DEFS: Def[] = [
   { name: "Chicken Breast Boneless", category: "chicken", photo: "breast", variants: [v("Meatza", "", "2 kg"), v("Standard", "", "2 kg")] },
   { name: "Frozen Shawarma Chicken", category: "chicken", photo: "shawarma", variants: [v("", "", "2 kg")] },
   { name: "Frozen Chicken Wings", category: "chicken", photo: "wings", variants: [v("", "", "2 kg")] },
-  { name: "Frozen Chicken Lollipop", category: "chicken", photo: "lollipop", variants: [v("", "", "2 kg")] },
+  { name: "Frozen Chicken Lollipop", category: "chicken", photo: "rawlollipop", variants: [v("", "", "2 kg")] },
   { name: "9 Cut Frozen Chicken", category: "chicken", photo: "chickencut", variants: [v("", "", "")] },
 
   // ── Dairy & cheese ────────────────────────────────────────────
@@ -220,25 +233,25 @@ const DEFS: Def[] = [
     v("Mala's", "Pineapple", "5 L", "pulp"),
     ...flavours("Mala's", "750 ml", [["Rose Syrup", "strawberry"], ["Strawberry", "strawberry"], ["Watermelon", "strawberry"]]),
   ] },
-  { name: "DaVinci Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("DaVinci", "750 ml", [
+  { name: "DaVinci Syrup", category: "drinks", photo: "davinci", typeLabel: "Flavour", variants: flavours("DaVinci", "750 ml", [
     ["Blue Ocean", "bluesyrup"], "Blueberry", ["Caramel", "coffee"], "Green Apple", ["Hazelnut", "coffee"], "Lavender",
     ["Lemon Tea", "mojito"], "Peach Garden",
   ]) },
-  { name: "Monin Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("Monin", "1 L", [
+  { name: "Monin Syrup", category: "drinks", photo: "monin", typeLabel: "Flavour", variants: flavours("Monin", "1 L", [
     ["Blue Curaçao", "bluesyrup"], ["Caramel", "coffee"], "Elderflower", "Green Apple", ["Grenadine", "strawberry"],
     ["Hazelnut", "coffee"], ["Mojito Mint", "mojito"], ["Strawberry", "strawberry"], ["Vanilla", "coffee"],
     ["Watermelon", "strawberry"],
   ]) },
-  { name: "Barisco Syrup", category: "drinks", photo: "syrup", typeLabel: "Flavour", variants: flavours("Veeba", "755 ml", [
+  { name: "Barisco Syrup", category: "drinks", photo: "barisco", typeLabel: "Flavour", variants: flavours("Veeba", "755 ml", [
     "Green Apple", ["Mojito Mint", "mojito"], ["Blue Curaçao", "bluesyrup"], ["Watermelon", "strawberry"],
   ]) },
   { name: "Manama Syrup", category: "drinks", photo: "mojito", typeLabel: "Flavour", variants: flavours("Manama", "750 ml", [
     ["Blue Curaçao", "bluesyrup"], "Mint", "Mojito Lime & Mint",
   ]) },
-  { name: "Maraca Crush", category: "drinks", photo: "pulp", typeLabel: "Flavour", variants: [
+  { name: "Maraca Crush", category: "drinks", photo: "maraca", typeLabel: "Flavour", variants: [
     v("Maraca", "Grape", "750 ml", "syrup"), v("Maraca", "Mango", "750 ml", "mango"),
     v("Maraca", "Passion Fruit", "500 ml"), v("Maraca", "Passion Fruit", "1 L"), v("Maraca", "Passion Fruit", "6 kg"),
-    v("Maraca", "Pineapple", "750 ml"), v("Maraca", "Strawberry", "750 ml", "strawberry"),
+    v("Maraca", "Pineapple", "750 ml", "pulp"), v("Maraca", "Strawberry", "750 ml", "strawberry"),
   ] },
   { name: "Frappé Powder", category: "drinks", photo: "frappe", typeLabel: "Flavour", variants: [
     v("DaVinci", "Classic", "1.5 kg"), v("Monin", "Vanilla", "1 L"),
@@ -250,10 +263,10 @@ const DEFS: Def[] = [
     v("Veeba", "Eggless Mayo Tasty Pixel", "1 kg"), v("Veeba", "Eggless Mayo Chef's Choice", "1 kg"),
     v("Veeba", "Eggless Premium Mayo", "1 kg"), v("Veeba", "Magic Mayo", "1 kg"),
   ] },
-  { name: "Foodrite Mayonnaise", category: "sauces", photo: "mayo", variants: [
+  { name: "Foodrite Mayonnaise", category: "sauces", photo: "foodritemayo", variants: [
     v("Foodrite", "Salad Mayo", "1 kg"), v("Foodrite", "Veg Mayonnaise", "1 kg"), v("Foodrite", "Chipotle Mayo", "1 kg"),
   ] },
-  { name: "Dressings", category: "sauces", photo: "mayo", variants: [
+  { name: "Dressings", category: "sauces", photo: "dressing", variants: [
     v("Veeba", "Thousand Island", "1 kg"), v("Veeba", "White Cheese Dressing", "1 kg"),
   ] },
   { name: "Cheese Dips & Spreads", category: "sauces", photo: "cheesedip", variants: [
@@ -267,15 +280,15 @@ const DEFS: Def[] = [
   { name: "Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [
     v("Foodrite", "Green Chilli Sachet", "8 g"), v("Foodrite", "Green Chilli", "5 kg"), v("Foodrite", "Red Chilli", "5 kg"),
   ] },
-  { name: "Sweet Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [
+  { name: "Sweet Chilli Sauce", category: "sauces", photo: "sweetchilli", variants: [
     v("Veeba", "Thai Style", "1 kg"), v("Meaoranom", "Sweet Chilli", "980 g"),
   ] },
-  { name: "Sriracha Chilli Sauce", category: "sauces", photo: "chillisauce", variants: [v("Panich", "", "570 g")] },
+  { name: "Sriracha Chilli Sauce", category: "sauces", photo: "sriracha", variants: [v("Panich", "", "570 g")] },
   { name: "Pizza & Pasta Sauce", category: "sauces", photo: "pizzasauce", variants: [v("Veeba", "", "1 kg"), v("Foodrite", "", "1 kg")] },
   { name: "BBQ Sauce", category: "sauces", photo: "bbq", variants: [v("Veeba", "", "1 kg")] },
-  { name: "Chipotle Sauce", category: "sauces", photo: "bbq", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Chipotle Sauce", category: "sauces", photo: "chipotle", variants: [v("Veeba", "", "1 kg")] },
   { name: "Schezwan Dip & Stir Fry", category: "sauces", photo: "schezwan", variants: [v("Veeba", "", "1 kg")] },
-  { name: "Spicy Momo Chutney", category: "sauces", photo: "chillisauce", variants: [v("Veeba", "", "1 kg")] },
+  { name: "Spicy Momo Chutney", category: "sauces", photo: "momochutney", variants: [v("Veeba", "", "1 kg")] },
   { name: "Mustard Sauce", category: "sauces", photo: "mustard", variants: [
     v("Veeba", "Honey Mustard", "1 kg"), v("Habit", "Mustard Kasundi", "1 kg"),
   ] },
@@ -310,7 +323,7 @@ const DEFS: Def[] = [
     v("Big Bell", "", "1 kg"), v("Habit", "", "1 kg"), v("Naturesmith", "", "1 kg"),
     v("Veeba", "", "8 g sachet"), v("Naturesmith", "", "Sachet"),
   ] },
-  { name: "Oregano", category: "spices", photo: "herbs", variants: [v("Big Bell", "", "1 kg"), v("Naturesmith", "", "Sachet")] },
+  { name: "Oregano", category: "spices", photo: "oregano", variants: [v("Big Bell", "", "1 kg"), v("Naturesmith", "", "Sachet")] },
   { name: "Dried Herbs", category: "spices", photo: "herbs", variants: [
     v("Naturesmith", "Basil", "125 g"), v("Naturesmith", "Dry Rosemary", ""), v("Naturesmith", "Thyme", "1 kg"),
     v("Naturesmith", "Choice Zaatar Powder", "1 kg"),
@@ -323,7 +336,7 @@ const DEFS: Def[] = [
   { name: "Marinades", category: "spices", photo: "marinade", variants: [
     v("VKL", "Extra Hot & Spicy Marinade", "1 kg"), v("VKL", "Piri Piri Marinade", "1 kg"), v("VKL", "Tandoori Tikka Base", "500 g"),
   ] },
-  { name: "Spice Mixes & Breading", category: "spices", photo: "spices", variants: [
+  { name: "Spice Mixes & Breading", category: "spices", photo: "spicemix", variants: [
     v("VKL", "Aromatic Mix", "500 g"), v("VKL", "Cajun Spice Mix", "400 g"), v("VKL", "Piri Piri Sprinkler", "250 g", "flakes"),
     v("VKL", "Mild Breading", "1 kg", "breadcrumbs"),
   ] },
@@ -377,5 +390,5 @@ const files = import.meta.glob("../assets/products/*.webp", { eager: true, impor
 /** Image URLs for a photo type (one shared photo per product type). */
 export const productImage = (photo: string) => {
   const find = (w: number) => Object.entries(files).find(([path]) => path.endsWith(`/${photo}-${w}.webp`))?.[1];
-  return { small: find(480), large: find(800) };
+  return { small: find(480), large: find(900) };
 };

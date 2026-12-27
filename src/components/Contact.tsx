@@ -18,11 +18,11 @@ function validate(f: EnquiryForm): Errors {
   return e;
 }
 
-// 201 products is too many for a dropdown, so the form asks for a category.
+// The full product list is too many for a dropdown, so the form asks for a category.
 const productNames = CATEGORIES.filter((c) => c.id !== "all").map((c) => c.label);
 
 const inputCls =
-  "mt-2 block w-full rounded-xl border bg-cream px-4 py-3 text-[1rem] text-charcoal placeholder:text-charcoal/35 transition focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15";
+  "mt-2 block w-full rounded-xl border bg-white px-4 py-3 text-[1rem] text-charcoal placeholder:text-charcoal/55 transition focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
 export default function Contact() {
   const [form, setForm] = useState<EnquiryForm>(EMPTY);
@@ -52,7 +52,7 @@ export default function Contact() {
     onChange: set(key),
     "aria-invalid": errors[key] ? true : undefined,
     "aria-describedby": errors[key] ? `f-${key}-err` : undefined,
-    className: `${inputCls} ${errors[key] ? "border-red-700/60" : "border-forest/15"}`,
+    className: `${inputCls} ${errors[key] ? "border-red-700/60" : "border-navy/15"}`,
   });
 
   const Err = ({ k }: { k: keyof EnquiryForm }) =>
@@ -63,11 +63,10 @@ export default function Contact() {
     ) : null;
 
   return (
-    <section id="contact" className="relative bg-sage py-24 sm:py-32">
+    <section id="contact" className="relative bg-ice py-24 sm:py-32">
       <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal>
-          <p className="eyebrow">Contact & Enquiry</p>
-          <h2 className="mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl">Let's Make Your Next Order Easy</h2>
+          <h2 className="h-section">Let's make your next order easy</h2>
           <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-charcoal/70">
             Message us on WhatsApp, visit the store, or fill in the form. We'll get back to you with prices and
             availability.
@@ -79,14 +78,14 @@ export default function Contact() {
                 href={`https://wa.me/${SITE.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl bg-cream p-4 transition hover:shadow-card"
+                className="group flex items-center gap-4 rounded-card bg-white p-4 transition hover:shadow-card"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-forest text-cream">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy text-white">
                   <WhatsAppIcon />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/50">WhatsApp</span>
-                  <span className="font-display text-xl text-emerald-ink">{SITE.whatsappDisplay}</span>
+                  <span className="block text-sm font-medium text-charcoal/70">WhatsApp</span>
+                  <span className="font-display text-xl font-semibold text-navy-deep">{SITE.whatsappDisplay}</span>
                 </span>
               </a>
             </li>
@@ -95,14 +94,14 @@ export default function Contact() {
                 href={SITE.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl bg-cream p-4 transition hover:shadow-card"
+                className="group flex items-center gap-4 rounded-card bg-white p-4 transition hover:shadow-card"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-forest text-cream">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy text-white">
                   <MapPin className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/50">Visit us</span>
-                  <span className="block text-[0.98rem] font-medium leading-snug text-emerald-ink">{SITE.address}</span>
+                  <span className="block text-sm font-medium text-charcoal/70">Visit us</span>
+                  <span className="block text-[0.98rem] font-medium leading-snug text-navy-deep">{SITE.address}</span>
                 </span>
               </a>
             </li>
@@ -111,14 +110,14 @@ export default function Contact() {
                 href={SITE.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl bg-cream p-4 transition hover:shadow-card"
+                className="group flex items-center gap-4 rounded-card bg-white p-4 transition hover:shadow-card"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-forest text-cream">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy text-white">
                   <InstagramIcon />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-charcoal/50">Instagram</span>
-                  <span className="font-display text-xl text-emerald-ink">{SITE.instagramHandle}</span>
+                  <span className="block text-sm font-medium text-charcoal/70">Instagram</span>
+                  <span className="font-display text-xl font-semibold text-navy-deep">{SITE.instagramHandle}</span>
                 </span>
               </a>
             </li>
@@ -129,31 +128,31 @@ export default function Contact() {
           <form
             onSubmit={submit}
             noValidate
-            className="rounded-[2rem] bg-paper p-6 shadow-card sm:p-10"
+            className="rounded-card bg-white p-6 shadow-card sm:p-10"
             aria-labelledby="form-title"
           >
             <h3 id="form-title" className="text-[1.75rem] leading-tight">
               Send an enquiry
             </h3>
-            <p className="mt-1.5 text-sm text-charcoal/60">Your message opens in WhatsApp, ready to send.</p>
+            <p className="mt-1.5 text-sm text-charcoal/70">Your message opens in WhatsApp, ready to send.</p>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="f-name" className="text-sm font-semibold text-emerald-ink">
+                <label htmlFor="f-name" className="text-sm font-semibold text-navy-deep">
                   Your name <span className="text-red-800">*</span>
                 </label>
                 <input type="text" autoComplete="name" placeholder="e.g. Fathima" required {...field("name")} />
                 <Err k="name" />
               </div>
               <div>
-                <label htmlFor="f-phone" className="text-sm font-semibold text-emerald-ink">
+                <label htmlFor="f-phone" className="text-sm font-semibold text-navy-deep">
                   Phone number <span className="text-red-800">*</span>
                 </label>
                 <input type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" required {...field("phone")} />
                 <Err k="phone" />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="f-product" className="text-sm font-semibold text-emerald-ink">
+                <label htmlFor="f-product" className="text-sm font-semibold text-navy-deep">
                   Products interested in
                 </label>
                 <select {...field("product")}>
@@ -168,7 +167,7 @@ export default function Contact() {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="f-message" className="text-sm font-semibold text-emerald-ink">
+                <label htmlFor="f-message" className="text-sm font-semibold text-navy-deep">
                   Message
                 </label>
                 <textarea rows={4} placeholder="Quantity, pack size, delivery area…" {...field("message")} />
@@ -178,7 +177,7 @@ export default function Contact() {
             <button type="submit" className="btn-primary mt-8 w-full sm:w-auto">
               <Send className="h-4 w-4" /> Send on WhatsApp
             </button>
-            <p className="mt-3 text-sm text-forest" role="status" aria-live="polite">
+            <p className="mt-3 text-sm text-navy" role="status" aria-live="polite">
               {sent ? "WhatsApp opened with your enquiry. Tap send in WhatsApp to deliver it." : ""}
             </p>
           </form>

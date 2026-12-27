@@ -66,12 +66,12 @@ export default function Navbar() {
     <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        scrolled ? "bg-cream/85 shadow-[0_1px_0_rgba(0,85,65,.10)] backdrop-blur-md" : "bg-transparent"
+        scrolled ? "bg-white/90 shadow-[0_1px_0_rgba(7,27,53,.08)] backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="container-site flex h-[4.5rem] items-center justify-between gap-6" aria-label="Main">
         <a href="#home" onClick={go("home")} aria-label="FROZZY Frozen Foods, back to top" className="rounded-md">
-          <Logo />
+          <Logo light={!scrolled} />
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -82,14 +82,18 @@ export default function Navbar() {
                 onClick={go(item.id)}
                 aria-current={active === item.id ? "true" : undefined}
                 className={`relative rounded-full px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
-                  active === item.id ? "text-forest" : "text-charcoal/70 hover:text-forest"
+                  scrolled
+                    ? active === item.id
+                      ? "text-navy"
+                      : "text-charcoal/75 hover:text-navy"
+                    : "text-white/85 hover:text-white"
                 }`}
               >
                 {item.label}
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-dot"
-                    className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold"
+                    className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-crumb"
                     transition={{ type: "spring", stiffness: 500, damping: 40 }}
                   />
                 )}
@@ -103,7 +107,7 @@ export default function Navbar() {
             href={createWhatsAppLink(MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary hidden !min-h-[42px] !px-5 text-sm sm:inline-flex"
+            className={`${scrolled ? "btn-primary" : "btn bg-white text-navy hover:bg-ice"} hidden !min-h-[44px] !px-5 text-sm sm:!inline-flex`}
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp Order
@@ -111,7 +115,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-forest/5 lg:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-full lg:hidden ${scrolled ? "text-navy hover:bg-navy/5" : "text-white hover:bg-white/10"}`}
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -129,7 +133,7 @@ export default function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-50 flex flex-col bg-forest text-cream lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col bg-navy-deep text-white lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -158,8 +162,8 @@ export default function Navbar() {
                   <a
                     href={`#${item.id}`}
                     onClick={go(item.id)}
-                    className={`flex items-baseline justify-between border-b border-cream/10 py-4 font-display text-[2rem] leading-tight ${
-                      active === item.id ? "text-gold" : "text-cream"
+                    className={`flex items-baseline justify-between border-b border-white/10 py-4 font-display text-[2rem] leading-tight ${
+                      active === item.id ? "text-crumb" : "text-white"
                     }`}
                   >
                     {item.label}
@@ -172,11 +176,11 @@ export default function Navbar() {
                 href={createWhatsAppLink(MESSAGES.general)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold w-full"
+                className="btn-crumb w-full"
               >
                 <WhatsAppIcon /> Order on WhatsApp
               </a>
-              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn w-full border border-cream/25 text-cream">
+              <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn w-full border border-white/25 text-white">
                 <InstagramIcon /> {SITE.instagramHandle}
               </a>
             </div>
