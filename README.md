@@ -1,7 +1,7 @@
 # FROZZY Frozen Foods — website
 
 Single-page brand website built with React, Vite, TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
-All orders and enquiries go to WhatsApp (+91 70256 45506). There is no cart, checkout or backend.
+All orders and enquiries go to WhatsApp (+91 94974 13183). There is no cart, checkout or backend.
 
 ## Automatic upload to Hostinger
 

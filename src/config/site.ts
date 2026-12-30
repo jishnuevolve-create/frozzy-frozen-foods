@@ -6,8 +6,8 @@ export const SITE = {
   name: "FROZZY Frozen Foods",
   shortName: "FROZZY",
   tagline: "Wholesale & Retail",
-  whatsappNumber: "917025645506", // country code + number, no "+" or spaces
-  whatsappDisplay: "+91 70256 45506",
+  whatsappNumber: "919497413183", // country code + number, no "+" or spaces
+  whatsappDisplay: "+91 94974 13183",
   instagramUrl: "https://www.instagram.com/frozzy_frozen_foods/",
   instagramHandle: "@frozzy_frozen_foods",
   location: "Taliparamba, Kannur, Kerala, India",
